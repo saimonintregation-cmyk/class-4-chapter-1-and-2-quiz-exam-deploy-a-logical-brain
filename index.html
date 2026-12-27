@@ -1,0 +1,3247 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>প্রাথমিক গণিত মূল্যায়ন — চতুর্থ শ্রেণি (অধ্যায় ১ ও ২)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #F5F3EC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFECE3;
+      --ink-main: #18221D;
+      --ink-muted: #46544D;
+      --ink-light: #68766F;
+      --primary: #25643B;
+      --primary-dark: #1A4B2B;
+      --primary-soft: #E9F3EC;
+      --whatsapp: #1D8A4E;
+      --whatsapp-dark: #156E3D;
+      --terracotta: #B35634;
+      --terracotta-dark: #944427;
+      --terracotta-soft: #FBF0EB;
+      --border-hairline: #E2DDD0;
+      --border-strong: #C9C3B3;
+      --hint-bg: #F2F7F3;
+      --hint-border: #326646;
+      --warn: #C87D18;
+      --warn-bg: #FDF6EC;
+      --danger: #B83B3B;
+      --danger-bg: #FDF1F1;
+      --success: #25643B;
+      --success-bg: #EBF5EE;
+      --radius-xl: 22px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-deck: 0 14px 36px rgba(24, 34, 29, 0.08), 0 2px 8px rgba(24, 34, 29, 0.04);
+      --font-sans: 'Noto Sans Bengali', 'SolaimanLipi', 'Kalpurush', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Noto Serif Bengali', 'Noto Sans Bengali', Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: clip;
+      overscroll-behavior-y: none;
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      font-family: var(--font-sans);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button, input, a {
+      touch-action: manipulation;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 10px 10px 28px;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(37, 100, 59, 0.06) 0%, transparent 62%),
+        radial-gradient(circle at 85% 95%, rgba(179, 86, 52, 0.04) 0%, transparent 50%);
+    }
+
+    @media (min-width: 640px) {
+      body {
+        justify-content: center;
+        padding: 24px 18px 48px;
+      }
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto;
+      overflow-x: clip;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: screenReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes screenReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Editorial Start Card */
+    .start-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-deck);
+      padding: 36px 22px 32px;
+      text-align: center;
+    }
+
+    .start-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary) 0%, #3F8B58 60%, var(--terracotta) 100%);
+    }
+
+    @media (min-width: 640px) {
+      .start-card {
+        padding: 48px 44px 44px;
+      }
+    }
+
+    .eyebrow-pill {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid #C8DFCF;
+      padding: 5px 15px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      letter-spacing: 0.015em;
+    }
+
+    .editorial-title {
+      font-family: var(--font-serif);
+      font-size: 1.72rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.38;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .editorial-title {
+        font-size: 2.08rem;
+      }
+    }
+
+    .editorial-sub {
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+
+    .compact-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+
+    .compact-pill {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .name-form {
+      max-width: 440px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink-main);
+      margin-bottom: 8px;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 16px;
+      font-family: var(--font-sans);
+      font-size: 1.06rem;
+      color: var(--ink-main);
+      background: #FCFBF8;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+
+    .text-input:focus {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3.5px rgba(37, 100, 59, 0.14);
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--danger);
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 52px;
+      padding: 12px 20px;
+      font-family: var(--font-sans);
+      font-size: 1.01rem;
+      font-weight: 600;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.18s, border-color 0.18s, transform 0.12s, box-shadow 0.18s, opacity 0.18s;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(37, 100, 59, 0.2);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background: var(--whatsapp);
+      color: #FFFFFF;
+      box-shadow: 0 5px 16px rgba(29, 138, 78, 0.24);
+    }
+
+    .btn-whatsapp:hover:not(:disabled) {
+      background: var(--whatsapp-dark);
+    }
+
+    .btn-terracotta {
+      width: 100%;
+      background: var(--terracotta);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(179, 86, 52, 0.18);
+    }
+
+    .btn-terracotta:hover:not(:disabled) {
+      background: var(--terracotta-dark);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: #FFFFFF;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-soft);
+    }
+
+    .btn-subtle {
+      width: 100%;
+      background: var(--bg-page);
+      color: var(--ink-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-subtle:hover:not(:disabled) {
+      background: var(--bg-subtle);
+    }
+
+    .start-btn-wrap {
+      margin-top: 20px;
+    }
+
+    /* Deck Header */
+    .deck-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+      padding: 0 4px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .deck-progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--border-hairline);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .deck-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, #3E8B58 100%);
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Prominent True 3D Double-Sided Flashcard Stage */
+    .flashcard-stage {
+      position: relative;
+      perspective: 1400px;
+      padding-bottom: 18px;
+    }
+
+    .flashcard-stage::before,
+    .flashcard-stage::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: var(--radius-xl);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      pointer-events: none;
+      transition: transform 0.38s ease, opacity 0.38s ease;
+    }
+
+    .flashcard-stage::before {
+      bottom: 9px;
+      width: calc(100% - 22px);
+      height: 38px;
+      z-index: 1;
+      opacity: 0.9;
+      box-shadow: 0 4px 12px rgba(24, 34, 29, 0.05);
+    }
+
+    .flashcard-stage::after {
+      bottom: 2px;
+      width: calc(100% - 44px);
+      height: 30px;
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    .flashcard-flipper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.44s cubic-bezier(0.42, 0, 0.2, 1);
+    }
+
+    .flashcard-flipper.is-flipped-mid {
+      transform: rotateY(-180deg) scale(0.95);
+    }
+
+    .flashcard-flipper.is-settling {
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotateY(0deg) scale(1);
+    }
+
+    .flashcard-face {
+      width: 100%;
+      border-radius: var(--radius-xl);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flashcard-front {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-deck);
+      padding: 15px 14px 16px;
+    }
+
+    @media (min-width: 640px) {
+      .flashcard-front {
+        padding: 24px 30px 24px;
+      }
+    }
+
+    .flashcard-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #16261E 0%, #20392C 60%, #15241D 100%);
+      border: 1.5px solid #2E523F;
+      box-shadow: 0 22px 46px rgba(15, 28, 21, 0.24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      color: #F4F7F5;
+      overflow: hidden;
+    }
+
+    .flashcard-back-inner {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .back-emblem {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #86EFAC;
+    }
+
+    .back-label {
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      color: rgba(244, 247, 245, 0.72);
+      font-weight: 600;
+    }
+
+    .back-next-num {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    /* Quiz Top Bar */
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-page);
+      color: var(--ink-main);
+    }
+
+    .badge-qnum {
+      background: var(--ink-main);
+      color: #FFFFFF;
+      border-color: var(--ink-main);
+    }
+
+    .badge-topic {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: #C3DCCA;
+    }
+
+    .badge-tier-1 {
+      background: #F1F4F2;
+      color: #384940;
+    }
+
+    .badge-tier-2 {
+      background: #FEF7EC;
+      color: #9A5B0E;
+      border-color: #F3D9B1;
+    }
+
+    .badge-tier-3 {
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      border-color: #EBC8BA;
+    }
+
+    /* Visuals & Question Text */
+    .question-visual {
+      margin-bottom: 16px;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--ink-main);
+      line-height: 1.65;
+      margin-bottom: 14px;
+      letter-spacing: 0.008em;
+    }
+
+    @media (min-width: 640px) {
+      .question-text {
+        font-size: 1.22rem;
+      }
+    }
+
+    .clue-list {
+      margin-top: 12px;
+      padding: 13px 15px;
+      background: var(--bg-page);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-weight: 500;
+      font-size: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .digit-cards-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 10px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+    }
+
+    .digit-card {
+      width: clamp(40px, 12vw, 48px);
+      height: clamp(48px, 14vw, 58px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      font-size: clamp(1.32rem, 4.5vw, 1.55rem);
+      font-weight: 700;
+      color: var(--ink-main);
+      box-shadow: 0 3px 8px rgba(37, 100, 59, 0.1);
+    }
+
+    .expr-box {
+      text-align: center;
+      padding: 13px 10px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      font-size: clamp(1.12rem, 4.5vw, 1.38rem);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--ink-main);
+      word-break: break-word;
+    }
+
+    .expr-blank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 36px;
+      border: 2px solid var(--primary);
+      border-radius: 7px;
+      background: #FFFFFF;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-size: 1.12rem;
+      color: var(--primary);
+    }
+
+    .arith-box {
+      display: flex;
+      justify-content: center;
+      padding: 16px 12px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+    }
+
+    .arith-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(34px, 42px));
+      gap: 5px;
+      align-items: center;
+      justify-items: center;
+      font-size: clamp(1.25rem, 4.5vw, 1.46rem);
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .arith-cell {
+      width: 100%;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arith-missing {
+      background: #FFFFFF;
+      border: 2px dashed var(--primary);
+      border-radius: 8px;
+      color: var(--primary);
+      font-size: 1.24rem;
+    }
+
+    .arith-op {
+      color: var(--primary);
+      font-size: 1.5rem;
+    }
+
+    .arith-line {
+      grid-column: 1 / -1;
+      width: 100%;
+      height: 2.5px;
+      background: var(--ink-main);
+      margin: 2px 0;
+    }
+
+    .svg-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 12px 10px 8px;
+      overflow: hidden;
+    }
+
+    .svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Hint */
+    .hint-area {
+      margin-bottom: 16px;
+    }
+
+    .hint-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 8px 15px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--hint-border);
+      background: var(--hint-bg);
+      border: 1.5px solid var(--hint-border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background-color 0.18s;
+    }
+
+    .hint-toggle-btn:hover:not(:disabled) {
+      background: #E4EFE6;
+    }
+
+    .hint-toggle-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .hint-content {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 15px;
+      background: var(--hint-bg);
+      border: 1px solid var(--hint-border);
+      border-left: 4px solid var(--hint-border);
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      color: var(--ink-main);
+      line-height: 1.6;
+    }
+
+    .hint-content.visible {
+      display: block;
+      animation: screenReveal 0.22s ease-out;
+    }
+
+    /* Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 560px) {
+      .options-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 11px;
+      }
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 14px;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      color: var(--ink-main);
+      background: #FCFBF8;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2.5px rgba(37, 100, 59, 0.22);
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 33px;
+      height: 33px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* Lock Banner */
+    .lock-banner {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 15px;
+      padding: 12px 15px;
+      border-radius: var(--radius-lg);
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger);
+      color: var(--danger);
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .lock-banner.visible {
+      display: flex;
+      animation: screenReveal 0.2s ease-out;
+    }
+
+    /* Compact Futuristic Top Timer Instrument Bar */
+    .timer-dock {
+      margin: 0 0 14px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #13201A 0%, #1C2F26 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(19, 32, 26, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #F2F7F4;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .timer-dock.warning {
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: inset 0 1px 0 rgba(251, 191, 36, 0.14), 0 4px 14px rgba(200, 125, 24, 0.2);
+    }
+
+    .timer-dock.danger {
+      border-color: rgba(248, 113, 113, 0.85);
+      box-shadow: inset 0 1px 0 rgba(248, 113, 113, 0.22), 0 4px 16px rgba(184, 59, 59, 0.32);
+    }
+
+    .timer-ring-wrap {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-ring-svg {
+      width: 36px;
+      height: 36px;
+      transform: rotate(-90deg);
+    }
+
+    .timer-ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.13);
+      stroke-width: 3.5;
+    }
+
+    .timer-ring-progress {
+      fill: none;
+      stroke: #4ADE80;
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-dasharray: 94.25;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.35s linear, stroke 0.25s ease;
+    }
+
+    .timer-dock.warning .timer-ring-progress {
+      stroke: #FBBF24;
+    }
+
+    .timer-dock.danger .timer-ring-progress {
+      stroke: #F87171;
+    }
+
+    .timer-ring-icon {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      color: #86EFAC;
+    }
+
+    .timer-dock.warning .timer-ring-icon {
+      color: #FDE68A;
+    }
+
+    .timer-dock.danger .timer-ring-icon {
+      color: #FCA5A5;
+    }
+
+    .timer-dock-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .timer-dock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .timer-dock-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: rgba(242, 247, 244, 0.8);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 7px #4ADE80;
+      flex-shrink: 0;
+    }
+
+    .timer-dock.warning .live-dot {
+      background: #FBBF24;
+      box-shadow: 0 0 7px #FBBF24;
+    }
+
+    .timer-dock.danger .live-dot {
+      background: #F87171;
+      box-shadow: 0 0 9px #F87171;
+    }
+
+    .timer-digital {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (min-width: 640px) {
+      .timer-digital {
+        font-size: 1.26rem;
+      }
+    }
+
+    .timer-dock.warning .timer-digital {
+      color: #FDE68A;
+    }
+
+    .timer-dock.danger .timer-digital {
+      color: #FCA5A5;
+    }
+
+    .timer-bar-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.13);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .timer-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #22C55E 0%, #4ADE80 100%);
+      border-radius: 999px;
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.45);
+      transition: width 0.35s linear, background 0.25s ease;
+    }
+
+    .timer-dock.warning .timer-bar-fill {
+      background: linear-gradient(90deg, #D97706 0%, #FBBF24 100%);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+    }
+
+    .timer-dock.danger .timer-bar-fill {
+      background: linear-gradient(90deg, #DC2626 0%, #F87171 100%);
+      box-shadow: 0 0 12px rgba(248, 113, 113, 0.55);
+    }
+
+    /* Result Card */
+    .result-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-deck);
+      padding: 26px 18px 30px;
+    }
+
+    .result-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary) 0%, #3F8B58 60%, var(--terracotta) 100%);
+    }
+
+    @media (min-width: 640px) {
+      .result-card {
+        padding: 36px 36px 38px;
+      }
+    }
+
+    .result-hero {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 22px;
+    }
+
+    .result-student {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .result-score-big {
+      font-family: var(--font-serif);
+      font-size: 2.65rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .result-pct {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .diagnosis-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      margin-bottom: 20px;
+      font-size: 0.96rem;
+      color: var(--ink-main);
+      line-height: 1.62;
+    }
+
+    .diagnosis-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 560px) {
+      .stats-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-num {
+      display: block;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .stat-num.ok { color: var(--success); }
+    .stat-num.bad { color: var(--danger); }
+    .stat-num.warn { color: var(--warn); }
+
+    .stat-lbl {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-light);
+      margin-top: 2px;
+    }
+
+    /* 30-Question Map */
+    .qmap-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 15px 15px;
+      margin-bottom: 20px;
+    }
+
+    .qmap-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .qmap-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .qmap-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .qmap-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+    }
+
+    @media (min-width: 560px) {
+      .qmap-grid {
+        grid-template-columns: repeat(10, 1fr);
+      }
+    }
+
+    .qmap-cell {
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .qmap-cell.ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: #B9DEC3;
+    }
+
+    .qmap-cell.bad {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #F0C2C2;
+    }
+
+    .qmap-cell.timeout {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: #F2D7AF;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 580px) {
+      .breakdown-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .breakdown-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+    }
+
+    .breakdown-heading {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 10px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border-hairline);
+      font-size: 0.92rem;
+    }
+
+    .breakdown-row:last-child { border-bottom: none; }
+
+    .breakdown-val {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .teacher-share-box {
+      background: #FCFBF8;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .teacher-share-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 4px;
+    }
+
+    .teacher-share-sub {
+      font-size: 0.86rem;
+      color: var(--ink-light);
+      margin-bottom: 14px;
+    }
+
+    .share-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .download-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .download-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .copy-feedback {
+      display: none;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.91rem;
+      font-weight: 600;
+      color: var(--primary);
+      padding: 9px 12px;
+      background: var(--primary-soft);
+      border-radius: var(--radius-md);
+    }
+
+    .copy-feedback.visible {
+      display: block;
+    }
+
+    .fallback-copy-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+    }
+
+    .fallback-copy-box.visible {
+      display: block;
+    }
+
+    .fallback-copy-box p {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .fallback-textarea {
+      width: 100%;
+      min-height: 160px;
+      padding: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      color: var(--ink-main);
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      resize: vertical;
+    }
+
+    /* Review Section */
+    .review-container {
+      display: none;
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1.5px solid var(--border-hairline);
+    }
+
+    .review-container.visible {
+      display: block;
+      animation: screenReveal 0.28s ease-out;
+    }
+
+    .review-heading {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-bottom: 14px;
+    }
+
+    .review-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .review-item.is-correct { border-left: 4px solid var(--success); }
+    .review-item.is-wrong { border-left: 4px solid var(--danger); }
+    .review-item.is-timeout { border-left: 4px solid var(--warn); }
+
+    .review-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+
+    .review-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .review-status.ok { background: var(--success-bg); color: var(--success); }
+    .review-status.bad { background: var(--danger-bg); color: var(--danger); }
+    .review-status.timeout { background: var(--warn-bg); color: var(--warn); }
+
+    .review-qtext {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink-main);
+      margin-bottom: 10px;
+    }
+
+    .review-meta-line {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .review-explanation {
+      margin-top: 10px;
+      padding: 10px 13px;
+      background: var(--hint-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid #D5E2D4;
+      font-size: 0.93rem;
+      color: var(--ink-main);
+      line-height: 1.58;
+    }
+
+    .icon-svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- MINIMALIST EDITORIAL START SCREEN -->
+    <section id="screen-start" class="screen active">
+      <div class="start-card">
+        <span class="eyebrow-pill">চতুর্থ শ্রেণি &nbsp;·&nbsp; অধ্যায় ১ ও ২</span>
+        <h1 class="editorial-title">প্রাথমিক গণিত মূল্যায়ন</h1>
+        <p class="editorial-sub">সংখ্যা ও স্থানীয় মান এবং যোগ ও বিয়োগ</p>
+
+        <div class="compact-pills">
+          <span class="compact-pill">৩০টি প্রশ্ন</span>
+          <span class="compact-pill">পূর্ণমান ৫০</span>
+          <span class="compact-pill">খাতা ও কলম সাথে রাখো</span>
+        </div>
+
+        <div class="name-form">
+          <label for="student-name-input" class="input-label">শিক্ষার্থীর নাম</label>
+          <input
+            type="text"
+            id="student-name-input"
+            class="text-input"
+            placeholder="তোমার পূর্ণ নাম লেখো"
+            autocomplete="name"
+            maxlength="60"
+          />
+          <div id="name-error" class="error-msg">শুরু করার আগে তোমার নাম লেখো।</div>
+
+          <div class="start-btn-wrap">
+            <button type="button" id="btn-start-exam" class="btn btn-primary">
+              <span>পরীক্ষা শুরু করো</span>
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D DOUBLE-SIDED FLASHCARD QUIZ SCREEN -->
+    <section id="screen-quiz" class="screen">
+      <div class="deck-header-bar">
+        <span id="deck-student-label">শিক্ষার্থী</span>
+        <span id="deck-progress-label">অগ্রগতি: ০ / ৩০</span>
+      </div>
+      <div class="deck-progress-track">
+        <div id="deck-progress-fill" class="deck-progress-fill"></div>
+      </div>
+
+      <div class="flashcard-stage">
+        <div id="flashcard-flipper" class="flashcard-flipper">
+          <!-- FRONT FACE -->
+          <div class="flashcard-face flashcard-front">
+            <div class="quiz-topbar">
+              <div class="badges-row">
+                <span id="badge-qnum" class="badge badge-qnum">প্রশ্ন ১ / ৩০</span>
+                <span id="badge-topic" class="badge badge-topic">অধ্যায় ১</span>
+                <span id="badge-marks" class="badge">১ নম্বর</span>
+                <span id="badge-tier" class="badge badge-tier-1">সহজ</span>
+              </div>
+            </div>
+
+            <!-- COMPACT FUTURISTIC TOP TIMER BAR -->
+            <div id="timer-dock" class="timer-dock" aria-live="polite">
+              <div class="timer-ring-wrap">
+                <svg class="timer-ring-svg" viewBox="0 0 38 38" aria-hidden="true">
+                  <circle class="timer-ring-bg" cx="19" cy="19" r="15"></circle>
+                  <circle id="timer-ring-progress" class="timer-ring-progress" cx="19" cy="19" r="15"></circle>
+                </svg>
+                <svg class="timer-ring-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="13" r="8"></circle>
+                  <polyline points="12 9 12 13 15 15"></polyline>
+                  <line x1="9" y1="2" x2="15" y2="2"></line>
+                </svg>
+              </div>
+              <div class="timer-dock-main">
+                <div class="timer-dock-top">
+                  <div class="timer-dock-meta">
+                    <span class="live-dot"></span>
+                    <span>অবশিষ্ট সময়</span>
+                  </div>
+                  <span id="timer-display" class="timer-digital">০১:৪০</span>
+                </div>
+                <div class="timer-bar-track">
+                  <div id="timer-bar-fill" class="timer-bar-fill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="question-visual" class="question-visual"></div>
+            <div id="question-text" class="question-text"></div>
+
+            <div id="hint-area" class="hint-area" style="display: none;">
+              <button type="button" id="btn-hint" class="hint-toggle-btn">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18h6"></path>
+                  <path d="M10 22h4"></path>
+                  <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"></path>
+                </svg>
+                <span id="btn-hint-label">সহায়ক সূত্র দেখো</span>
+              </button>
+              <div id="hint-content" class="hint-content"></div>
+            </div>
+
+            <div id="options-grid" class="options-grid"></div>
+
+            <div id="lock-banner" class="lock-banner" role="alert">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+              <span>সময় শেষ — প্রশ্নটি লক হয়ে গেছে, পরের প্রশ্নে যাওয়া হচ্ছে...</span>
+            </div>
+          </div>
+
+          <!-- BACK FACE (SHOWN DURING 3D FLIP) -->
+          <div class="flashcard-face flashcard-back" aria-hidden="true">
+            <div class="flashcard-back-inner">
+              <div class="back-emblem">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                </svg>
+              </div>
+              <div class="back-label">প্রাথমিক গণিত — চতুর্থ শ্রেণি</div>
+              <div id="back-next-num" class="back-next-num">পরবর্তী প্রশ্ন ২ / ৩০</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT & TEACHER REPORT SCREEN -->
+    <section id="screen-result" class="screen">
+      <div class="result-card">
+        <div class="result-hero">
+          <div id="res-student-name" class="result-student">শিক্ষার্থী: —</div>
+          <div id="res-score-big" class="result-score-big">০ / ৫০</div>
+          <div id="res-pct" class="result-pct">০% নম্বর</div>
+        </div>
+
+        <div id="diagnosis-box" class="diagnosis-box">
+          <span class="diagnosis-label">মূল্যায়ন পর্যবেক্ষণ</span>
+          <span id="diagnosis-text">—</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span id="stat-correct" class="stat-num ok">০</span>
+            <span class="stat-lbl">সঠিক উত্তর</span>
+          </div>
+          <div class="stat-box">
+            <span id="stat-wrong" class="stat-num bad">০</span>
+            <span class="stat-lbl">ভুল উত্তর</span>
+          </div>
+          <div class="stat-box">
+            <span id="stat-timeout" class="stat-num warn">০</span>
+            <span class="stat-lbl">সময় শেষ</span>
+          </div>
+          <div class="stat-box">
+            <span id="stat-time" class="stat-num">০০:০০</span>
+            <span class="stat-lbl">মোট সময়</span>
+          </div>
+          <div class="stat-box">
+            <span id="stat-hints" class="stat-num">০টি</span>
+            <span class="stat-lbl">সূত্র ব্যবহার</span>
+          </div>
+        </div>
+
+        <div class="qmap-card">
+          <div class="qmap-head">
+            <span class="qmap-title">৩০টি প্রশ্নের উত্তর-চিত্র</span>
+            <div class="qmap-legend">
+              <span><span class="legend-dot" style="background:#25643B;"></span>সঠিক</span>
+              <span><span class="legend-dot" style="background:#B83B3B;"></span>ভুল</span>
+              <span><span class="legend-dot" style="background:#C87D18;"></span>সময় শেষ</span>
+            </div>
+          </div>
+          <div id="qmap-grid" class="qmap-grid"></div>
+        </div>
+
+        <div class="breakdown-grid">
+          <div class="breakdown-card">
+            <div class="breakdown-heading">অধ্যায়ভিত্তিক ফলাফল</div>
+            <div class="breakdown-row">
+              <span>অধ্যায় ১: সংখ্যা ও স্থানীয় মান</span>
+              <span id="bd-ch1" class="breakdown-val">০ / ২৩</span>
+            </div>
+            <div class="breakdown-row">
+              <span>অধ্যায় ২: যোগ ও বিয়োগ</span>
+              <span id="bd-ch2" class="breakdown-val">০ / ১৯</span>
+            </div>
+            <div class="breakdown-row">
+              <span>অধ্যায় ১ ও ২ (সমন্বিত)</span>
+              <span id="bd-ch3" class="breakdown-val">০ / ৮</span>
+            </div>
+          </div>
+
+          <div class="breakdown-card">
+            <div class="breakdown-heading">স্তরভিত্তিক ফলাফল</div>
+            <div class="breakdown-row">
+              <span>সহজ স্তর (১০টি প্রশ্ন)</span>
+              <span id="bd-t1" class="breakdown-val">০ / ১০</span>
+            </div>
+            <div class="breakdown-row">
+              <span>মধ্যম স্তর (৯টি প্রশ্ন)</span>
+              <span id="bd-t2" class="breakdown-val">০ / ১৮</span>
+            </div>
+            <div class="breakdown-row">
+              <span>চ্যালেঞ্জ স্তর (১১টি প্রশ্ন)</span>
+              <span id="bd-t3" class="breakdown-val">০ / ২২</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- UNIFIED REPORT CARD + ANSWER SHEET PDF SHARE & DOWNLOAD -->
+        <div class="teacher-share-box">
+          <div class="teacher-share-title">রিপোর্ট কার্ড ও সম্পূর্ণ উত্তরপত্র (PDF)</div>
+          <div class="teacher-share-sub">একটি বাটনেই রিপোর্ট কার্ড ও ৩০টি প্রশ্নের সম্পূর্ণ উত্তরপত্র PDF আকারে তৈরি হয়ে মোবাইলে সরাসরি হোয়াটসঅ্যাপে শেয়ার ও ডাউনলোড হবে।</div>
+
+          <div class="share-stack">
+            <button type="button" id="btn-pdf-whatsapp" class="btn btn-whatsapp">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span id="btn-pdf-whatsapp-label">PDF ডাউনলোড ও হোয়াটসঅ্যাপে পাঠাও</span>
+            </button>
+
+            <button type="button" id="btn-whatsapp-text" class="btn btn-secondary">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span>শুধু সংক্ষিপ্ত ফলাফল হোয়াটসঅ্যাপে পাঠাও</span>
+            </button>
+          </div>
+
+          <div id="copy-feedback" class="copy-feedback">সম্পন্ন হয়েছে।</div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="btn-toggle-review" class="btn btn-secondary">
+            <span>সব উত্তর ও ব্যাখ্যা দেখো</span>
+          </button>
+
+          <button type="button" id="btn-restart" class="btn btn-subtle">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span>আবার পরীক্ষা দাও</span>
+          </button>
+        </div>
+
+        <div id="review-container" class="review-container">
+          <h2 class="review-heading">প্রশ্নভিত্তিক উত্তর ও ব্যাখ্যা (৩০টি প্রশ্ন)</h2>
+          <div id="review-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      const OPTION_LABELS = ['ক', 'খ', 'গ', 'ঘ'];
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 15;
+
+      function toBn(val) {
+        return String(val).replace(/[0-9]/g, function (d) {
+          return BN_DIGITS[Number(d)];
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatClockBn(totalSeconds) {
+        const s = Math.max(0, Math.floor(totalSeconds));
+        const mins = Math.floor(s / 60);
+        const secs = s % 60;
+        const mm = mins < 10 ? '0' + mins : String(mins);
+        const ss = secs < 10 ? '0' + secs : String(secs);
+        return toBn(mm + ':' + ss);
+      }
+
+      function formatDurationBn(totalSeconds) {
+        const s = Math.max(0, Math.round(totalSeconds));
+        const mins = Math.floor(s / 60);
+        const secs = s % 60;
+        if (mins === 0) return toBn(secs) + ' সেকেন্ড';
+        return toBn(mins) + ' মিনিট ' + toBn(secs) + ' সেকেন্ড';
+      }
+
+      function renderDigitCards(digits) {
+        return '<div class="digit-cards-row">' +
+          digits.map(function (d) {
+            return '<div class="digit-card">' + d + '</div>';
+          }).join('') +
+          '</div>';
+      }
+
+      function renderNumberLine(startLabel, endLabel, segments, arrowIndex, arrowLabel) {
+        const xStart = 70;
+        const xEnd = 520;
+        const step = (xEnd - xStart) / segments;
+        let ticksHtml = '';
+        for (let i = 0; i <= segments; i++) {
+          const x = Math.round(xStart + i * step);
+          const isEnd = (i === 0 || i === segments);
+          const isTarget = (i === arrowIndex);
+          const y1 = isEnd ? 64 : (isTarget ? 66 : 70);
+          const y2 = isEnd ? 92 : (isTarget ? 90 : 86);
+          const stroke = isTarget ? '#25643B' : (isEnd ? '#18221D' : '#46544D');
+          const sw = isTarget ? 3 : (isEnd ? 2.5 : 2);
+          ticksHtml += '<line x1="' + x + '" y1="' + y1 + '" x2="' + x + '" y2="' + y2 + '" stroke="' + stroke + '" stroke-width="' + sw + '" />';
+        }
+        const ax = Math.round(xStart + arrowIndex * step);
+        const svgFont = "'Noto Sans Bengali', sans-serif";
+        return (
+          '<div class="svg-box">' +
+            '<svg viewBox="0 0 600 132" role="img" aria-label="সংখ্যারেখা">' +
+              '<line x1="40" y1="78" x2="562" y2="78" stroke="#18221D" stroke-width="2.5" stroke-linecap="round" />' +
+              '<polyline points="554,71 564,78 554,85" fill="none" stroke="#18221D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />' +
+              ticksHtml +
+              '<circle cx="' + ax + '" cy="78" r="5" fill="#25643B" />' +
+              '<line x1="' + ax + '" y1="36" x2="' + ax + '" y2="61" stroke="#25643B" stroke-width="2.5" />' +
+              '<polyline points="' + (ax - 7) + ',53 ' + ax + ',62 ' + (ax + 7) + ',53" fill="none" stroke="#25643B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />' +
+              '<rect x="' + (ax - 18) + '" y="8" width="36" height="26" rx="6" fill="#E9F3EC" stroke="#25643B" stroke-width="1.8" />' +
+              '<text x="' + ax + '" y="26" text-anchor="middle" font-family="' + svgFont + '" font-size="16" font-weight="700" fill="#25643B">' + arrowLabel + '</text>' +
+              '<text x="' + xStart + '" y="116" text-anchor="middle" font-family="' + svgFont + '" font-size="16" font-weight="700" fill="#18221D">' + startLabel + '</text>' +
+              '<text x="' + xEnd + '" y="116" text-anchor="middle" font-family="' + svgFont + '" font-size="16" font-weight="700" fill="#18221D">' + endLabel + '</text>' +
+            '</svg>' +
+          '</div>'
+        );
+      }
+
+      function renderVerticalArith(op, row1, row2, res) {
+        function cellHtml(ch) {
+          if (ch === 'ক' || ch === 'খ' || ch === 'গ') {
+            return '<div class="arith-cell arith-missing">' + ch + '</div>';
+          }
+          return '<div class="arith-cell">' + ch + '</div>';
+        }
+        return (
+          '<div class="arith-box">' +
+            '<div class="arith-grid">' +
+              '<div class="arith-cell"></div>' + row1.map(cellHtml).join('') +
+              '<div class="arith-cell arith-op">' + op + '</div>' + row2.map(cellHtml).join('') +
+              '<div class="arith-line"></div>' +
+              '<div class="arith-cell"></div>' + res.map(cellHtml).join('') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      const QUESTIONS = [
+        // PART 1: CHAPTER 1 (Q1 - Q14)
+        {
+          id: 1, part: 1, topic: 'অধ্যায় ১ · স্থানীয় মান', tier: 1, tierLabel: 'সহজ', marks: 1, timeLimitSeconds: 100,
+          visualHtml: '',
+          text: 'একটি সংখ্যায় ১৪টি হাজার, ১২টি শতক এবং ৫টি একক আছে। সংখ্যাটি দেশীয় রীতিতে কমা বসিয়ে লিখলে কোনটি হবে?',
+          plainText: 'একটি সংখ্যায় ১৪টি হাজার, ১২টি শতক এবং ৫টি একক আছে। সংখ্যাটি দেশীয় রীতিতে কমা বসিয়ে লিখলে কোনটি হবে?',
+          options: ['১৪,১২৫', '১৫,২০৫', '১,৪১,২০৫', '১৫,২৫০'],
+          correctIndex: 1, hint: null,
+          explanation: '১২টি শতক মানে ১ হাজার ২০০। তাই ১৪ হাজারের সাথে ১ হাজার ২০০ যোগ করলে হয় ১৫ হাজার ২০০, আর ৫ একক মিলে সংখ্যাটি হয় ১৫,২০৫।'
+        },
+        {
+          id: 2, part: 1, topic: 'অধ্যায় ১ · স্থানীয় মান', tier: 1, tierLabel: 'সহজ', marks: 1, timeLimitSeconds: 110,
+          visualHtml: '',
+          text: '৪,০৭,০৫০ সংখ্যাটি থেকে দুটি শূন্য (০) মুছে ফেলে বাকি অঙ্কগুলো পাশাপাশি লিখলে নতুন সংখ্যাটি হয় ৪৭৫। এতে ৭-এর স্থানীয় মান আগের চেয়ে কত কমল?',
+          plainText: '৪,০৭,০৫০ সংখ্যাটি থেকে দুটি শূন্য (০) মুছে ফেলে বাকি অঙ্কগুলো পাশাপাশি লিখলে নতুন সংখ্যাটি হয় ৪৭৫। এতে ৭-এর স্থানীয় মান আগের চেয়ে কত কমল?',
+          options: ['৬,৯৩০', '৬,৯৯৩', '৬,৩০০', '৭,০০০'],
+          correctIndex: 0, hint: null,
+          explanation: '৪,০৭,০৫০ সংখ্যাটিতে ৭ আছে হাজারের ঘরে (মান ৭,০০০)। নতুন সংখ্যা ৪৭৫-এ ৭ আছে দশকের ঘরে (মান ৭০)। তাই স্থানীয় মান কমল ৭,০০০ − ৭০ = ৬,৯৩০।'
+        },
+        {
+          id: 3, part: 1, topic: 'অধ্যায় ১ · সংখ্যারেখা', tier: 1, tierLabel: 'সহজ', marks: 1, timeLimitSeconds: 110,
+          visualHtml: renderNumberLine('২,০০,০০০', '২,৫০,০০০', 5, 4, 'ক'),
+          text: 'উপরের সংখ্যারেখাটিতে ২,০০,০০০ থেকে ২,৫০,০০০ পর্যন্ত ৫টি সমান ভাগ করা হয়েছে। তীর চিহ্নিত "ক" বিন্দুটির মান কত?',
+          plainText: 'সংখ্যারেখায় ২,০০,০০০ থেকে ২,৫০,০০০ পর্যন্ত ৫টি সমান ভাগ করা হয়েছে। চতুর্থ দাগে তীর চিহ্নিত "ক" বিন্দুটির মান কত?',
+          options: ['২,০৪,০০০', '২,৩৫,০০০', '২,৪০,০০০', '২,৪৫,০০০'],
+          correctIndex: 2, hint: null,
+          explanation: '২,০০,০০০ থেকে ২,৫০,০০০-এর ব্যবধান ৫০,০০০, যা ৫টি সমান ভাগে বিভক্ত। তাই প্রতি ঘর ১০,০০০ করে বাড়ছে। চতুর্থ দাগে "ক"-এর মান হবে ২,৪০,০০০।'
+        },
+        {
+          id: 4, part: 1, topic: 'অধ্যায় ১ · সংখ্যার তুলনা', tier: 1, tierLabel: 'সহজ', marks: 1, timeLimitSeconds: 110,
+          visualHtml: '<div class="expr-box">৫,৮<span class="expr-blank">?</span>,৪১০ &nbsp;&gt;&nbsp; ৫,৮৬,৯৯৯</div>',
+          text: 'উপরের তুলনাটি সঠিক হতে হলে খালি ঘরে (?) নিচের কোন ক্ষুদ্রতম অঙ্কটি বসাতে হবে?',
+          plainText: '৫,৮?,৪১০ > ৫,৮৬,৯৯৯ তুলনাটি সঠিক হতে হলে খালি ঘরে (?) নিচের কোন ক্ষুদ্রতম অঙ্কটি বসাতে হবে?',
+          options: ['৫', '৬', '৭', '৮'],
+          correctIndex: 2, hint: null,
+          explanation: 'খালি ঘরে ৬ বসালে ৫,৮৬,৪১০ হয়, যা ৫,৮৬,৯৯৯-এর চেয়ে ছোট (কারণ শতকের ঘরে ৪ < ৯)। কিন্তু ৭ বসালে ৫,৮৭,৪১০ হয়, যা বড়। তাই ক্ষুদ্রতম সঠিক অঙ্কটি হলো ৭।'
+        },
+        {
+          id: 5, part: 1, topic: 'অধ্যায় ১ · সংখ্যা গঠন', tier: 1, tierLabel: 'সহজ', marks: 1, timeLimitSeconds: 110,
+          visualHtml: renderDigitCards(['৬', '০', '৩', '৯', '০']),
+          text: 'উপরের ৫টি অঙ্ক-কার্ডের প্রতিটি মাত্র একবার ব্যবহার করে গঠিত পাঁচ অঙ্কের ক্ষুদ্রতম সংখ্যা কোনটি?',
+          plainText: '৬, ০, ৩, ৯, ০ — এই ৫টি অঙ্ক-কার্ডের প্রতিটি মাত্র একবার ব্যবহার করে গঠিত পাঁচ অঙ্কের ক্ষুদ্রতম সংখ্যা কোনটি?',
+          options: ['০০,৩৬৯', '৩০,০৬৯', '৩০,৬০৯', '৩৬,৯০০'],
+          correctIndex: 1, hint: null,
+          explanation: 'কোনো পাঁচ অঙ্কের সংখ্যা ০ দিয়ে শুরু হতে পারে না। তাই শুরুতে সবচেয়ে ছোট অশূন্য অঙ্ক ৩, এরপর দুটি ০, এবং শেষে ৬ ও ৯ বসালে ক্ষুদ্রতম সংখ্যা হয় ৩০,০৬৯।'
+        },
+        {
+          id: 6, part: 1, topic: 'অধ্যায় ১ · সংখ্যা গঠন', tier: 2, tierLabel: 'মধ্যম', marks: 2, timeLimitSeconds: 150,
+          visualHtml: renderDigitCards(['৪', '০', '৭', '২', '৯', '৫']),
+          text: 'উপরের ৬টি অঙ্ক-কার্ডের প্রতিটি মাত্র একবার ব্যবহার করে গঠিত দ্বিতীয় বৃহত্তম সংখ্যা কোনটি?',
+          plainText: '৪, ০, ৭, ২, ৯, ৫ — এই ৬টি অঙ্ক-কার্ডের প্রতিটি মাত্র একবার ব্যবহার করে গঠিত দ্বিতীয় বৃহত্তম সংখ্যা কোনটি?',
+          options: ['৯,৭৫,২৪০', '৯,৭৫,৪০২', '৯,৭৪,৫২০', '৯,৫৭,৪২০'],
+          correctIndex: 1, hint: null,
+          explanation: 'সবচেয়ে বড় সংখ্যা হলো ৯,৭৫,৪২০। ঠিক এর পরের অর্থাৎ দ্বিতীয় বৃহত্তম সংখ্যা পেতে একক ও দশকের অঙ্ক দুটি (২ ও ০) জায়গা বদল করতে হবে। ফলে সংখ্যাটি হয় ৯,৭৫,৪০২।'
+        },
+        {
+          id: 7, part: 1, topic: 'অধ্যায় ১ · সংখ্যা গঠন', tier: 2, tierLabel: 'মধ্যম', marks: 2, timeLimitSeconds: 150,
+          visualHtml: renderDigitCards(['৫', '০', '৮', '৩', '৬', '২']),
+          text: 'উপরের ৬টি অঙ্ক-কার্ডের প্রতিটি মাত্র একবার ব্যবহার করে গঠিত ছয় অঙ্কের বৃহত্তম বিজোড় সংখ্যা কোনটি?',
+          plainText: '৫, ০, ৮, ৩, ৬, ২ — এই ৬টি অঙ্ক-কার্ডের প্রতিটি মাত্র একবার ব্যবহার করে গঠিত ছয় অঙ্কের বৃহত্তম বিজোড় সংখ্যা কোনটি?',
+          options: ['৮,৬৫,৩২০', '৮,৬৫,২০৩', '৮,৬৩,২০৫', '৮,৬৫,৩০২'],
+          correctIndex: 1, hint: null,
+          explanation: 'বিজোড় সংখ্যা হতে হলে এককের ঘরে বিজোড় অঙ্ক (৩ বা ৫) বসতে হবে। সংখ্যাটিকে সবচেয়ে বড় রাখতে ছোট বিজোড় অঙ্ক ৩-কে এককের ঘরে রেখে বাকিগুলো বড় থেকে ছোট সাজালে হয় ৮,৬৫,২০৩।'
+        },
+        {
+          id: 8, part: 1, topic: 'অধ্যায় ১ · স্থানীয় মান', tier: 2, tierLabel: 'মধ্যম', marks: 2, timeLimitSeconds: 150,
+          visualHtml: '',
+          text: '৬,৪৩,৮১৫ সংখ্যাটিতে ৪-এর বদলে ৭ এবং ৮-এর বদলে ৫ লেখা হলে নতুন সংখ্যাটি আগের সংখ্যার চেয়ে কত বেশি বা কম হবে?',
+          plainText: '৬,৪৩,৮১৫ সংখ্যাটিতে ৪-এর বদলে ৭ এবং ৮-এর বদলে ৫ লেখা হলে নতুন সংখ্যাটি আগের সংখ্যার চেয়ে কত বেশি বা কম হবে?',
+          options: ['৩০,৩০০ বেশি', '২৯,৭০০ বেশি', '২৯,৭০০ কম', 'কোনো পরিবর্তন হবে না'],
+          correctIndex: 1, hint: null,
+          explanation: 'অযুতের ঘরে ৪ থেকে ৭ হলে মান ৩০,০০০ বাড়ে, আর শতকের ঘরে ৮ থেকে ৫ হলে মান ৩০০ কমে। ফলে মোটের ওপর সংখ্যাটি ৩০,০০০ − ৩০০ = ২৯,৭০০ বেশি হবে।'
+        },
+        {
+          id: 9, part: 1, topic: 'অধ্যায় ১ · স্থানীয় মান', tier: 2, tierLabel: 'মধ্যম', marks: 2, timeLimitSeconds: 160,
+          visualHtml: '',
+          text: '৫,২৮,৪১৯ সংখ্যাটির হাজার স্থানের অঙ্ক এবং শতক স্থানের অঙ্ক নিজেদের মধ্যে জায়গা বদল করলে সংখ্যাটি কত কমবে?',
+          plainText: '৫,২৮,৪১৯ সংখ্যাটির হাজার স্থানের অঙ্ক এবং শতক স্থানের অঙ্ক নিজেদের মধ্যে জায়গা বদল করলে সংখ্যাটি কত কমবে?',
+          options: ['৪,০০০', '৪,৪০০', '৩,৬০০', '৩,৪০০'],
+          correctIndex: 2, hint: null,
+          explanation: 'হাজারের ৮ এবং শতকের ৪ জায়গা বদল করলে নতুন সংখ্যা হয় ৫,২৪,৮১৯। পার্থক্য = ৫,২৮,৪১৯ − ৫,২৪,৮১৯ = ৩,৬০০ কমবে।'
+        },
+        {
+          id: 10, part: 1, topic: 'অধ্যায় ১ · সংখ্যা গঠন', tier: 2, tierLabel: 'মধ্যম', marks: 2, timeLimitSeconds: 160,
+          visualHtml: '',
+          text: '১২টি লক্ষ, ১৫টি হাজার, ১৪টি শতক এবং ৯টি একক একত্র করলে কোন সংখ্যাটি গঠিত হয়?',
+          plainText: '১২টি লক্ষ, ১৫টি হাজার, ১৪টি শতক এবং ৯টি একক একত্র করলে কোন সংখ্যাটি গঠিত হয়?',
+          options: ['১২,১৫,১৪৯', '১২,১৬,৪০৯', '১২,১৫,৪০৯', '১২,১৬,৪৯০'],
+          correctIndex: 1,
+          hint: '১৪টি শতক মানে ১টি হাজার এবং ৪টি শতক। তাই ১৫টি হাজারের সাথে আরও ১টি হাজার যোগ হবে।',
+          explanation: '১২ লক্ষ = ১২,০০,০০০; ১৫ হাজার = ১৫,০০০; ১৪ শতক = ১,৪০০ এবং ৯ একক = ৯। সবগুলো যোগ করলে হয় ১২,০০,০০০ + ১৫,০০০ + ১,৪০০ + ৯ = ১২,১৬,৪০৯।'
+        },
+        {
+          id: 11, part: 1, topic: 'অধ্যায় ১ · স্থানীয় মান', tier: 3, tierLabel: 'চ্যালেঞ্জ', marks: 2, timeLimitSeconds: 210,
+          visualHtml: '',
+          text: 'একটি ৫ অঙ্কের সংখ্যা নির্ণয় করো যার জন্য নিচের ৩টি শর্তই সত্য:<div class="clue-list"><span>১) অযুত ও একক স্থানের অঙ্ক দুটি সমান, এবং তাদের যোগফল ১২।</span><span>২) হাজার স্থানের অঙ্কটি একক স্থানের অঙ্কের চেয়ে ২ বেশি।</span><span>৩) শতক ও দশক স্থানের অঙ্ক দুটিই শূন্য (০)।</span></div>',
+          plainText: '৫ অঙ্কের সংখ্যা নির্ণয়: (১) অযুত ও একক সমান ও যোগফল ১২; (২) হাজারের অঙ্ক এককের চেয়ে ২ বেশি; (৩) শতক ও দশক দুটিই ০। সংখ্যাটি কত?',
+          options: ['৬৪,০০৬', '৬৮,০০৬', '৮৬,০০৮', '৬৮,০৬০'],
+          correctIndex: 1,
+          hint: 'প্রথমে ভাবো, একই কোন দুটি অঙ্ক যোগ করলে ১২ হয়? সেই অঙ্কটি পেলেই হাজার স্থানের অঙ্কটি বের করা সহজ হবে।',
+          explanation: 'দুটি সমান অঙ্কের যোগফল ১২ হলে প্রতিটি অঙ্ক ৬ (৬ + ৬ = ১২)। তাই অযুত ও এককে বসবে ৬। হাজারের অঙ্ক হবে ৬ + ২ = ৮, আর শতক ও দশকে ০। সংখ্যাটি ৬৮,০০৬।'
+        },
+        {
+          id: 12, part: 1, topic: 'অধ্যায় ১ · বড় সংখ্যা', tier: 3, tierLabel: 'চ্যালেঞ্জ', marks: 2, timeLimitSeconds: 210,
+          visualHtml: '',
+          text: 'ছয় অঙ্কের ক্ষুদ্রতম সংখ্যা থেকে তিন অঙ্কের বৃহত্তম সংখ্যা বিয়োগ করলে বিয়োগফলে মোট কয়টি শূন্য (০) থাকবে?',
+          plainText: 'ছয় অঙ্কের ক্ষুদ্রতম সংখ্যা থেকে তিন অঙ্কের বৃহত্তম সংখ্যা বিয়োগ করলে বিয়োগফলে মোট কয়টি শূন্য (০) থাকবে?',
+          options: ['১টি', '২টি', '৩টি', 'একটিও না'],
+          correctIndex: 1,
+          hint: 'ছয় অঙ্কের ক্ষুদ্রতম সংখ্যা ১,০০,০০০ এবং তিন অঙ্কের বৃহত্তম সংখ্যা ৯৯৯। আগে ১,০০০ বিয়োগ করে তারপর ১ যোগ করে দেখো।',
+          explanation: 'ছয় অঙ্কের ক্ষুদ্রতম সংখ্যা ১,০০,০০০ এবং তিন অঙ্কের বৃহত্তম সংখ্যা ৯৯৯। ১,০০,০০০ − ৯৯৯ = ৯৯,০০১। এই বিয়োগফলে শতক ও দশকের ঘরে মোট ২টি শূন্য আছে।'
+        },
+        {
+          id: 13, part: 1, topic: 'অধ্যায় ১ · সংখ্যারেখা', tier: 3, tierLabel: 'চ্যালেঞ্জ', marks: 2, timeLimitSeconds: 220,
+          visualHtml: renderNumberLine('৪,০০,০০০', '৫,২০,০০০', 4, 3, 'খ'),
+          text: 'উপরের সংখ্যারেখাটিতে ৪,০০,০০০ থেকে ৫,২০,০০০ পর্যন্ত অংশটিকে ৪টি সমান ভাগে ভাগ করা হয়েছে। তীর চিহ্নিত "খ" বিন্দুটিতে কোন সংখ্যাটি বসবে?',
+          plainText: 'সংখ্যারেখায় ৪,০০,০০০ থেকে ৫,২০,০০০ পর্যন্ত ৪টি সমান ভাগ করা হয়েছে। তৃতীয় দাগে "খ" বিন্দুতে কোন সংখ্যাটি বসবে?',
+          options: ['৪,৬০,০০০', '৪,৮০,০০০', '৪,৯০,০০০', '৫,০০,০০০'],
+          correctIndex: 2,
+          hint: '৪,০০,০০০ থেকে ৫,২০,০০০ পর্যন্ত মোট ব্যবধান ১,২০,০০০। কোন সংখ্যাটি চারবার যোগ করলে ১,২০,০০০ হয় তা বের করলেই প্রতি ঘরের মান পেয়ে যাবে।',
+          explanation: 'মোট ব্যবধান ৫,২০,০০০ − ৪,০০,০০০ = ১,২০,০০০। যেহেতু ৩০,০০০ চারবার যোগ করলে ১,২০,০০০ হয়, তাই প্রতিটি ঘর ৩০,০০০। তৃতীয় দাগে "খ"-এর মান ৪,০০,০০০ + ৩০,০০০ + ৩০,০০০ + ৩০,০০০ = ৪,৯০,০০০।'
+        },
+        {
+          id: 14, part: 1, topic: 'অধ্যায় ১ · সংখ্যা গঠন', tier: 3, tierLabel: 'চ্যালেঞ্জ', marks: 2, timeLimitSeconds: 220,
+          visualHtml: '',
+          text: 'একটি ৫ অঙ্কের সংখ্যার সবগুলো অঙ্কই ভিন্ন (আলাদা) এবং এতে কোনো শূন্য (০) নেই। সংখ্যাটির এককের ঘরে আছে ৯। এই শর্তে গঠিত ক্ষুদ্রতম ৫ অঙ্কের সংখ্যাটি কত?',
+          plainText: 'একটি ৫ অঙ্কের সংখ্যার সব অঙ্ক ভিন্ন, কোনো ০ নেই এবং এককের ঘরে ৯ আছে। এই শর্তে গঠিত ক্ষুদ্রতম ৫ অঙ্কের সংখ্যাটি কত?',
+          options: ['১০,২৩৯', '১১,১১৯', '১২,৩৪৯', '১২,৩৯৪'],
+          correctIndex: 2,
+          hint: 'সংখ্যাটিকে সবচেয়ে ছোট করতে বামদিকের চারটি ঘরে ০ ছাড়া সবচেয়ে ছোট চারটি আলাদা অঙ্ক ছোট থেকে বড় ক্রমে বসাও।',
+          explanation: 'যেহেতু ০ ব্যবহার করা যাবে না এবং সব অঙ্ক আলাদা হতে হবে, তাই প্রথম চার ঘরে সবচেয়ে ছোট চারটি অঙ্ক ১, ২, ৩, ৪ বসাতে হবে এবং এককে থাকবে ৯। ফলে সংখ্যাটি ১২,৩৪৯।'
+        },
+
+        // PART 2: CHAPTER 2 (Q15 - Q26)
+        {
+          id: 15, part: 2, topic: 'অধ্যায় ২ · যোগ', tier: 1, tierLabel: 'সহজ', marks: 1, timeLimitSeconds: 100,
+          visualHtml: '',
+          text: '৪৯,৯৯৭ + ৯,৯৯৮ যোগ করলে যোগফল ৬০,০০০ থেকে কত কম হবে?',
+          plainText: '৪৯,৯৯৭ + ৯,৯৯৮ যোগ করলে যোগফল ৬০,০০০ থেকে কত কম হবে?',
+          options: ['৩', '৪', '৫', '১৫'],
+          correctIndex: 2, hint: null,
+          explanation: '৪৯,৯৯৭ হলো ৫০,০০০ থেকে ৩ কম, আর ৯,৯৯৮ হলো ১০,০০০ থেকে ২ কম। ৫০,০০০ + ১০,০০০ = ৬০,০০০ হওয়ায় যোগফলটি ৬০,০০০ থেকে মোট ৩ + ২ = ৫ কম হবে।'
+        },
+        {
+          id: 16, part: 2, topic: 'অধ্যায় ২ · বিয়োগ', tier: 1, tierLabel: 'সহজ', marks: 1, timeLimitSeconds: 110,
+          visualHtml: '',
+          text: '৫০,০০০ − ১,০৪৬ হিসাবটি করলে বিয়োগফলের শতক স্থানের অঙ্কটি কত হবে?',
+          plainText: '৫০,০০০ − ১,০৪৬ হিসাবটি করলে বিয়োগফলের শতক স্থানের অঙ্কটি কত হবে?',
+          options: ['০', '৮', '৯', '৫'],
+          correctIndex: 2, hint: null,
+          explanation: 'শূন্যের ভেতর দিয়ে ধার নিয়ে বিয়োগ করলে ৫০,০০০ − ১,০৪৬ = ৪৮,৯৫৪ হয়। এখানে শতকের ঘরের অঙ্কটি হলো ৯।'
+        },
+        {
+          id: 17, part: 2, topic: 'অধ্যায় ২ · যোগের ধর্ম', tier: 1, tierLabel: 'সহজ', marks: 1, timeLimitSeconds: 100,
+          visualHtml: '',
+          text: 'দুটি সংখ্যার যোগফল ২৪,৫০০। প্রথম সংখ্যাটিকে ৩৭৫ বাড়ানো হলো এবং দ্বিতীয় সংখ্যাটিকে ৩৭৫ কমানো হলো। এখন নতুন যোগফল কত হবে?',
+          plainText: 'দুটি সংখ্যার যোগফল ২৪,৫০০। প্রথমটিকে ৩৭৫ বাড়িয়ে দ্বিতীয়টিকে ৩৭৫ কমালে নতুন যোগফল কত হবে?',
+          options: ['২৪,৫০০', '২৪,৮৭৫', '২৪,১২৫', '২৫,২৫০'],
+          correctIndex: 0, hint: null,
+          explanation: 'একটি সংখ্যা যতটা বাড়ানো হয়েছে, অন্য সংখ্যাটি ঠিক ততটাই কমানো হয়েছে। তাই +৩৭৫ এবং −৩৭৫ পরস্পর কাটাকাটি হয়ে যোগফল আগের মতোই ২৪,৫০০ থাকবে।'
+        },
+        {
+          id: 18, part: 2, topic: 'অধ্যায় ২ · যোগ ও বিয়োগ', tier: 1, tierLabel: 'সহজ', marks: 1, timeLimitSeconds: 110,
+          visualHtml: '',
+          text: 'রনি একটি সংখ্যা থেকে ৪৫০ বিয়োগ করার বদলে ভুল করে ৪৫০ যোগ করে ফেলল। এখন ভুল ফলাফল থেকে কত বিয়োগ করলে সে সঠিক উত্তরটি ফিরে পাবে?',
+          plainText: 'রনি একটি সংখ্যা থেকে ৪৫০ বিয়োগ করার বদলে ভুল করে ৪৫০ যোগ করল। সঠিক উত্তর পেতে ভুল ফলাফল থেকে কত বিয়োগ করতে হবে?',
+          options: ['৪৫০', '৮০০', '৯০০', '৯৫০'],
+          correctIndex: 2, hint: null,
+          explanation: 'ভুল করে যোগ করা ৪৫০ বাদ দিলে রনি মূল সংখ্যায় ফিরবে, আর সঠিক উত্তরের জন্য সেখান থেকে আরও ৪৫০ বিয়োগ করতে হবে। তাই মোট ৪৫০ + ৪৫০ = ৯০০ বিয়োগ করতে হবে।'
+        },
+        {
+          id: 19, part: 2, topic: 'অধ্যায় ২ · বয়সের অঙ্ক', tier: 1, tierLabel: 'সহজ', marks: 1, timeLimitSeconds: 100,
+          visualHtml: '',
+          text: 'আজ মা ও মেয়ের বয়সের পার্থক্য ২৬ বছর। ১৫ বছর পর তাঁদের বয়সের পার্থক্য কত বছর হবে?',
+          plainText: 'আজ মা ও মেয়ের বয়সের পার্থক্য ২৬ বছর। ১৫ বছর পর তাঁদের বয়সের পার্থক্য কত বছর হবে?',
+          options: ['১১ বছর', '২৬ বছর', '৪১ বছর', '৫৬ বছর'],
+          correctIndex: 1, hint: null,
+          explanation: '১৫ বছর পর মা এবং মেয়ে দুজনেরই বয়স সমানভাবে ১৫ বছর করে বাড়বে। তাই তাঁদের বয়সের পার্থক্য কখনো বদলাবে না — ২৬ বছরই থাকবে।'
+        },
+        {
+          id: 20, part: 2, topic: 'অধ্যায় ২ · বিয়োগের ধর্ম', tier: 2, tierLabel: 'মধ্যম', marks: 2, timeLimitSeconds: 150,
+          visualHtml: '',
+          text: 'দুটি সংখ্যার বিয়োগফল ১২,৪০০। যদি বড় সংখ্যাটিকে ৩০০ বাড়ানো হয় এবং ছোট সংখ্যাটিকে ২০০ কমানো হয়, তবে নতুন বিয়োগফল কত হবে?',
+          plainText: 'দুটি সংখ্যার বিয়োগফল ১২,৪০০। বড়টিকে ৩০০ বাড়ালে এবং ছোটটিকে ২০০ কমালে নতুন বিয়োগফল কত হবে?',
+          options: ['১২,৫০০', '১২,৯০০', '১১,৯০০', '১২,৪০০'],
+          correctIndex: 1, hint: null,
+          explanation: 'বড় সংখ্যা ৩০০ বাড়ায় ব্যবধান ৩০০ বাড়ল, আবার ছোট সংখ্যা ২০০ কমায় ব্যবধান আরও ২০০ বাড়ল। তাই নতুন বিয়োগফল হবে ১২,৪০০ + ৩০০ + ২০০ = ১২,৯০০।'
+        },
+        {
+          id: 21, part: 2, topic: 'অধ্যায় ২ · খালি ঘর পূরণ', tier: 2, tierLabel: 'মধ্যম', marks: 2, timeLimitSeconds: 160,
+          visualHtml: renderVerticalArith('+', ['৩', 'ক', '৭', '৫'], ['২', '৬', 'খ', '৮'], ['৬', '৫', '৪', '৩']),
+          text: 'উপরের যোগ অঙ্কটিতে "ক" এবং "খ" ঘরের অঙ্ক দুটির যোগফল (ক + খ) কত?',
+          plainText: '৩[ক]৭৫ + ২৬[খ]৮ = ৬৫৪৩ হলে ক + খ কত?',
+          options: ['১৩', '১৪', '১৫', '১৬'],
+          correctIndex: 1, hint: null,
+          explanation: 'এককে ৫ + ৮ = ১৩ (হাতে ১)। দশকে ৭ + খ + ১ = ১৪ হলে খ = ৬ (হাতে ১)। শতকে ক + ৬ + ১ = ১৫ হলে ক = ৮ (হাতে ১, ফলে হাজারে ৩ + ২ + ১ = ৬ মেলে)। তাই ক + খ = ৮ + ৬ = ১৪।'
+        },
+        {
+          id: 22, part: 2, topic: 'অধ্যায় ২ · খালি ঘর পূরণ', tier: 2, tierLabel: 'মধ্যম', marks: 2, timeLimitSeconds: 170,
+          visualHtml: renderVerticalArith('−', ['৭', 'ক', '২', '৪'], ['৩', '৮', 'খ', '৯'], ['৩', '৫', '৬', '৫']),
+          text: 'উপরের বিয়োগ অঙ্কটিতে "ক" এবং "খ" ঘরের অঙ্ক দুটি যথাক্রমে কত?',
+          plainText: '৭[ক]২৪ − ৩৮[খ]৯ = ৩৫৬৫ হলে ক এবং খ যথাক্রমে কত?',
+          options: ['ক = ৩ এবং খ = ৬', 'ক = ৪ এবং খ = ৫', 'ক = ৪ এবং খ = ৬', 'ক = ৫ এবং খ = ৫'],
+          correctIndex: 1,
+          hint: 'বিয়োগের বিপরীত নিয়ম মনে রাখো — নিচের বিয়োগফল (৩,৫৬৫) এবং মাঝের সংখ্যাটি যোগ করলেই উপরের সংখ্যাটি পাওয়া যায়।',
+          explanation: 'এককে ১৪ − ৯ = ৫ হওয়ায় দশকের ২ কমে ১ হয়। তখন ১১ − খ = ৬ থেকে খ = ৫ (শতক থেকে ১ ধার)। শতকে হাজার থেকে ধার নিয়ে (ক − ১ + ১০) − ৮ = ৫ হলে ক = ৪। যাচাই: ৭,৪২৪ − ৩,৮৫৯ = ৩,৫৬৫।'
+        },
+        {
+          id: 23, part: 2, topic: 'অধ্যায় ২ · বয়সের অঙ্ক', tier: 2, tierLabel: 'মধ্যম', marks: 2, timeLimitSeconds: 160,
+          visualHtml: '',
+          text: 'আজ বাবা ও মেয়ের বয়সের যোগফল ৫৪ বছর। ৬ বছর পর তাঁদের দুজনের বয়সের যোগফল কত বছর হবে?',
+          plainText: 'আজ বাবা ও মেয়ের বয়সের যোগফল ৫৪ বছর। ৬ বছর পর তাঁদের দুজনের বয়সের যোগফল কত বছর হবে?',
+          options: ['৬০ বছর', '৬৬ বছর', '৪৮ বছর', '৭২ বছর'],
+          correctIndex: 1, hint: null,
+          explanation: '৬ বছর পর বাবার বয়স ৬ বছর বাড়বে এবং মেয়ের বয়সও ৬ বছর বাড়বে। অর্থাৎ দুজনের মোট বয়স বাড়বে ৬ + ৬ = ১২ বছর। তাই যোগফল হবে ৫৪ + ১২ = ৬৬ বছর।'
+        },
+        {
+          id: 24, part: 2, topic: 'অধ্যায় ২ · বয়সের অঙ্ক', tier: 3, tierLabel: 'চ্যালেঞ্জ', marks: 2, timeLimitSeconds: 210,
+          visualHtml: '',
+          text: 'আজ বাবা, মা ও ছেলের বয়সের যোগফল ৯০ বছর। ৫ বছর আগে তাঁদের তিনজনের বয়সের যোগফল কত বছর ছিল?',
+          plainText: 'আজ বাবা, মা ও ছেলের বয়সের যোগফল ৯০ বছর। ৫ বছর আগে তাঁদের তিনজনের বয়সের যোগফল কত বছর ছিল?',
+          options: ['৮৫ বছর', '৮০ বছর', '৭৫ বছর', '১০৫ বছর'],
+          correctIndex: 2,
+          hint: '৫ বছর আগে বাবা, মা এবং ছেলে — তিনজনেরই বয়স আলাদাভাবে ৫ বছর করে কম ছিল।',
+          explanation: '৫ বছর আগে প্রত্যেকের বয়স ৫ বছর করে কম ছিল। তাই তিনজনের মোট বয়স কম ছিল ৫ + ৫ + ৫ = ১৫ বছর। অতএব ৫ বছর আগে যোগফল ছিল ৯০ − ১৫ = ৭৫ বছর।'
+        },
+        {
+          id: 25, part: 2, topic: 'অধ্যায় ২ · কথার অঙ্ক', tier: 3, tierLabel: 'চ্যালেঞ্জ', marks: 2, timeLimitSeconds: 210,
+          visualHtml: '',
+          text: 'দুটি ঝুড়িতে কিছু আম আছে। প্রথম ঝুড়িতে দ্বিতীয় ঝুড়ির চেয়ে ৮০টি আম বেশি আছে। প্রথম ঝুড়ি থেকে ২৫টি আম তুলে দ্বিতীয় ঝুড়িতে রাখলে এখন দুটি ঝুড়ির আমের পার্থক্য কত হবে?',
+          plainText: 'প্রথম ঝুড়িতে দ্বিতীয় ঝুড়ির চেয়ে ৮০টি আম বেশি। প্রথম ঝুড়ি থেকে ২৫টি আম দ্বিতীয় ঝুড়িতে রাখলে নতুন পার্থক্য কত হবে?',
+          options: ['৫৫টি', '৩০টি', '২৫টি', '১০৫টি'],
+          correctIndex: 1,
+          hint: 'প্রথম ঝুড়ি থেকে ২৫টি আম সরালে প্রথম ঝুড়িতে ২৫টি কমবে, আবার সেই ২৫টি দ্বিতীয় ঝুড়িতে রাখলে দ্বিতীয় ঝুড়িতে ২৫টি বাড়বে। এবার ভাবো মোট পার্থক্য কত কমল।',
+          explanation: 'প্রথম ঝুড়িতে ২৫টি কমায় এবং দ্বিতীয় ঝুড়িতে ২৫টি বাড়ায় দুটি ঝুড়ির ব্যবধান একসাথে ২৫ + ২৫ = ৫০টি কমে যাবে। তাই নতুন পার্থক্য হবে ৮০ − ৫০ = ৩০টি।'
+        },
+        {
+          id: 26, part: 2, topic: 'অধ্যায় ২ · কথার অঙ্ক', tier: 3, tierLabel: 'চ্যালেঞ্জ', marks: 2, timeLimitSeconds: 220,
+          visualHtml: '',
+          text: 'মিনার কাছে ৪৮০ টাকা এবং রাজুর কাছে ৩৬০ টাকা আছে। মিনা রাজুকে কত টাকা দিলে দুজনের টাকার পরিমাণ একেবারে সমান হয়ে যাবে?',
+          plainText: 'মিনার কাছে ৪৮০ টাকা এবং রাজুর কাছে ৩৬০ টাকা আছে। মিনা রাজুকে কত টাকা দিলে দুজনের টাকা সমান হবে?',
+          options: ['১২০ টাকা', '৬০ টাকা', '৮০ টাকা', '৪০ টাকা'],
+          correctIndex: 1,
+          hint: 'দুজনের টাকার পার্থক্য ১২০ টাকা। মিনা যদি ১২০ টাকা দিয়ে দেয় তবে রাজুর টাকা বেশি হয়ে যাবে — ভাবো, ১২০-কে সমান দুই ভাগ করলে কত হয়?',
+          explanation: 'মিনার কাছে বেশি আছে ৪৮০ − ৩৬০ = ১২০ টাকা। মিনা এর অর্ধেক অর্থাৎ ৬০ টাকা রাজুকে দিলে মিনার থাকবে ৪৮০ − ৬০ = ৪২০ টাকা এবং রাজুর হবে ৩৬০ + ৬০ = ৪২০ টাকা।'
+        },
+
+        // PART 3: COMBINED CH1 + CH2 (Q27 - Q30)
+        {
+          id: 27, part: 3, topic: 'অধ্যায় ১ ও ২ · অনুশীলন', tier: 3, tierLabel: 'চ্যালেঞ্জ', marks: 2, timeLimitSeconds: 220,
+          visualHtml: renderDigitCards(['৫', '০', '৮', '২', '৯']),
+          text: 'উপরের ৫টি অঙ্ক-কার্ডের প্রতিটি মাত্র একবার ব্যবহার করে গঠিত পাঁচ অঙ্কের বৃহত্তম সংখ্যা এবং পাঁচ অঙ্কের ক্ষুদ্রতম সংখ্যার পার্থক্য কত?',
+          plainText: '৫, ০, ৮, ২, ৯ কার্ডগুলো দিয়ে গঠিত পাঁচ অঙ্কের বৃহত্তম ও ক্ষুদ্রতম সংখ্যার পার্থক্য কত?',
+          options: ['৭৭,৯৩১', '৯৫,৯৩১', '৭৮,০৬৯', '৭৭,৯৪১'],
+          correctIndex: 0,
+          hint: 'বৃহত্তম সংখ্যায় বড় অঙ্ক আগে বসবে, আর ক্ষুদ্রতম সংখ্যায় ০ সবার শুরুতে বসানো যাবে না — ০ বসবে দ্বিতীয় ঘরে। দুটি সংখ্যা খাতায় লিখে বিয়োগ করো।',
+          explanation: 'কার্ডগুলো দিয়ে গঠিত পাঁচ অঙ্কের বৃহত্তম সংখ্যা ৯৮,৫২০ এবং ক্ষুদ্রতম সংখ্যা ২০,৫৮৯। এদের পার্থক্য ৯৮,৫২০ − ২০,৫৮৯ = ৭৭,৯৩১।'
+        },
+        {
+          id: 28, part: 3, topic: 'অধ্যায় ১ ও ২ · অনুশীলন', tier: 3, tierLabel: 'চ্যালেঞ্জ', marks: 2, timeLimitSeconds: 220,
+          visualHtml: '',
+          text: 'একটি সংখ্যা থেকে চার অঙ্কের বৃহত্তম সংখ্যা বিয়োগ করলে বিয়োগফল হয় পাঁচ অঙ্কের ক্ষুদ্রতম সংখ্যার চেয়ে ১ কম। মূল সংখ্যাটি কত?',
+          plainText: 'একটি সংখ্যা থেকে চার অঙ্কের বৃহত্তম সংখ্যা বিয়োগ করলে বিয়োগফল হয় পাঁচ অঙ্কের ক্ষুদ্রতম সংখ্যার চেয়ে ১ কম। মূল সংখ্যাটি কত?',
+          options: ['১৯,৯৯৯', '১৯,৯৯৮', '১৮,৯৯৮', '০'],
+          correctIndex: 1,
+          hint: 'মনে রাখো, বিয়োজন = বিয়োজ্য + বিয়োগফল। আগে বের করো চার অঙ্কের বৃহত্তম সংখ্যা কত এবং পাঁচ অঙ্কের ক্ষুদ্রতম সংখ্যার চেয়ে ১ কম সংখ্যাটি কত।',
+          explanation: 'চার অঙ্কের বৃহত্তম সংখ্যা (বিয়োজ্য) = ৯,৯৯৯। পাঁচ অঙ্কের ক্ষুদ্রতম সংখ্যা ১০,০০০, তার চেয়ে ১ কম হলো ৯,৯৯৯ (বিয়োগফল)। তাই মূল সংখ্যাটি = ৯,৯৯৯ + ৯,৯৯৯ = ১৯,৯৯৮।'
+        },
+        {
+          id: 29, part: 3, topic: 'অধ্যায় ১ ও ২ · অনুশীলন', tier: 3, tierLabel: 'চ্যালেঞ্জ', marks: 2, timeLimitSeconds: 230,
+          visualHtml: '',
+          text: '৪৫,৭৮৯ সংখ্যাটির সাথে কোন সংখ্যা যোগ করলে যোগফলটি ছয় অঙ্কের ক্ষুদ্রতম সংখ্যার সমান হবে?',
+          plainText: '৪৫,৭৮৯ সংখ্যাটির সাথে কোন সংখ্যা যোগ করলে যোগফলটি ছয় অঙ্কের ক্ষুদ্রতম সংখ্যার সমান হবে?',
+          options: ['৫৪,২১১', '৫৫,২১১', '৫৪,৩১১', '৫৪,২২১'],
+          correctIndex: 0,
+          hint: 'ছয় অঙ্কের ক্ষুদ্রতম সংখ্যা হলো ১,০০,০০০। ১,০০,০০০ থেকে ৪৫,৭৮৯ বিয়োগ করলেই প্রয়োজনীয় সংখ্যাটি পাওয়া যাবে।',
+          explanation: 'ছয় অঙ্কের ক্ষুদ্রতম সংখ্যা ১,০০,০০০। অতএব সংখ্যাটি হবে ১,০০,০০০ − ৪৫,৭৮৯ = ৫৪,২১১। যাচাই: ৪৫,৭৮৯ + ৫৪,২১১ = ১,০০,০০০।'
+        },
+        {
+          id: 30, part: 3, topic: 'অধ্যায় ১ ও ২ · অনুশীলন', tier: 3, tierLabel: 'চ্যালেঞ্জ', marks: 2, timeLimitSeconds: 240,
+          visualHtml: renderVerticalArith('+', ['৪', 'ক', '৮', 'খ'], ['৩', '৫', 'গ', '৭'], ['৮', '২', '৪', '৩']),
+          text: 'উপরের যোগ অঙ্কটিতে "ক", "খ" এবং "গ" ঘরের অঙ্ক তিনটি যোগ করলে (ক + খ + গ) কত হবে?',
+          plainText: '৪[ক]৮[খ] + ৩৫[গ]৭ = ৮২৪৩ হলে ক + খ + গ কত?',
+          options: ['১৫', '১৬', '১৭', '১৮'],
+          correctIndex: 2,
+          hint: 'এককের ঘর থেকে শুরু করো: ৭-এর সাথে কত যোগ করলে এককে ৩ (অর্থাৎ ১৩) হয়? প্রতি ঘরে হাতে থাকা ১ যোগ করতে ভুলো না।',
+          explanation: 'এককে খ + ৭ = ১৩ হলে খ = ৬ (হাতে ১)। দশকে ৮ + গ + ১ = ১৪ হলে গ = ৫ (হাতে ১)। শতকে ক + ৫ + ১ = ১২ হলে ক = ৬ (হাতে ১, ফলে হাজারে ৪ + ৩ + ১ = ৮ মেলে)। অতএব ক + খ + গ = ৬ + ৬ + ৫ = ১৭।'
+        }
+      ];
+
+      // State
+      const state = {
+        studentName: '',
+        inProgress: false,
+        currentIndex: 0,
+        remainingSeconds: 0,
+        questionStartMs: 0,
+        timerId: null,
+        transitionTimeoutId: null,
+        flipTimeoutId: null,
+        isTransitioning: false,
+        currentHintUsed: false,
+        responses: [],
+        completedAt: null,
+        cachedPdfBlob: null,
+        cachedPdfFilename: ''
+      };
+
+      // DOM References
+      const elScreenStart = document.getElementById('screen-start');
+      const elScreenQuiz = document.getElementById('screen-quiz');
+      const elScreenResult = document.getElementById('screen-result');
+
+      const elNameInput = document.getElementById('student-name-input');
+      const elNameError = document.getElementById('name-error');
+      const elBtnStart = document.getElementById('btn-start-exam');
+
+      const elDeckStudentLabel = document.getElementById('deck-student-label');
+      const elDeckProgressLabel = document.getElementById('deck-progress-label');
+      const elDeckProgressFill = document.getElementById('deck-progress-fill');
+      const elFlipper = document.getElementById('flashcard-flipper');
+      const elBackNextNum = document.getElementById('back-next-num');
+
+      const elBadgeQnum = document.getElementById('badge-qnum');
+      const elBadgeTopic = document.getElementById('badge-topic');
+      const elBadgeMarks = document.getElementById('badge-marks');
+      const elBadgeTier = document.getElementById('badge-tier');
+      const elTimerDock = document.getElementById('timer-dock');
+      const elTimerRingProgress = document.getElementById('timer-ring-progress');
+      const elTimerDisplay = document.getElementById('timer-display');
+      const elTimerBarFill = document.getElementById('timer-bar-fill');
+      const elQuestionVisual = document.getElementById('question-visual');
+      const elQuestionText = document.getElementById('question-text');
+      const elHintArea = document.getElementById('hint-area');
+      const elBtnHint = document.getElementById('btn-hint');
+      const elBtnHintLabel = document.getElementById('btn-hint-label');
+      const elHintContent = document.getElementById('hint-content');
+      const elOptionsGrid = document.getElementById('options-grid');
+      const elLockBanner = document.getElementById('lock-banner');
+
+      const elResStudentName = document.getElementById('res-student-name');
+      const elResScoreBig = document.getElementById('res-score-big');
+      const elResPct = document.getElementById('res-pct');
+      const elDiagnosisText = document.getElementById('diagnosis-text');
+      const elStatCorrect = document.getElementById('stat-correct');
+      const elStatWrong = document.getElementById('stat-wrong');
+      const elStatTimeout = document.getElementById('stat-timeout');
+      const elStatTime = document.getElementById('stat-time');
+      const elStatHints = document.getElementById('stat-hints');
+      const elQmapGrid = document.getElementById('qmap-grid');
+      const elBdCh1 = document.getElementById('bd-ch1');
+      const elBdCh2 = document.getElementById('bd-ch2');
+      const elBdCh3 = document.getElementById('bd-ch3');
+      const elBdT1 = document.getElementById('bd-t1');
+      const elBdT2 = document.getElementById('bd-t2');
+      const elBdT3 = document.getElementById('bd-t3');
+
+      const elBtnPdfWhatsapp = document.getElementById('btn-pdf-whatsapp');
+      const elBtnPdfWhatsappLabel = document.getElementById('btn-pdf-whatsapp-label');
+      const elBtnWhatsappText = document.getElementById('btn-whatsapp-text');
+      const elCopyFeedback = document.getElementById('copy-feedback');
+      const elBtnToggleReview = document.getElementById('btn-toggle-review');
+      const elBtnRestart = document.getElementById('btn-restart');
+      const elReviewContainer = document.getElementById('review-container');
+      const elReviewList = document.getElementById('review-list');
+
+      function showScreen(screenEl) {
+        elScreenStart.classList.remove('active');
+        elScreenQuiz.classList.remove('active');
+        elScreenResult.classList.remove('active');
+        screenEl.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function clearAllTimers() {
+        if (state.timerId !== null) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+        if (state.transitionTimeoutId !== null) {
+          clearTimeout(state.transitionTimeoutId);
+          state.transitionTimeoutId = null;
+        }
+        if (state.flipTimeoutId !== null) {
+          clearTimeout(state.flipTimeoutId);
+          state.flipTimeoutId = null;
+        }
+      }
+
+      function updateTimerVisuals(remaining, limit) {
+        elTimerDisplay.textContent = formatClockBn(remaining);
+        const ratio = limit > 0 ? Math.max(0, Math.min(1, remaining / limit)) : 0;
+        elTimerBarFill.style.width = (ratio * 100) + '%';
+
+        const offset = RING_CIRCUMFERENCE * (1 - ratio);
+        elTimerRingProgress.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+        elTimerRingProgress.style.strokeDashoffset = String(offset);
+
+        elTimerDock.classList.remove('warning', 'danger');
+        if (remaining <= 10) {
+          elTimerDock.classList.add('danger');
+        } else if (remaining <= 25) {
+          elTimerDock.classList.add('warning');
+        }
+      }
+
+      function disableQuizControls() {
+        const btns = elOptionsGrid.querySelectorAll('button');
+        btns.forEach(function (b) { b.disabled = true; });
+        elBtnHint.disabled = true;
+      }
+
+      function populateCardContent(index) {
+        const q = QUESTIONS[index];
+        state.remainingSeconds = q.timeLimitSeconds;
+        state.questionStartMs = Date.now();
+        state.currentHintUsed = false;
+
+        elDeckStudentLabel.textContent = 'শিক্ষার্থী: ' + state.studentName;
+        elDeckProgressLabel.textContent = 'অগ্রগতি: ' + toBn(index + 1) + ' / ' + toBn(QUESTIONS.length);
+        elDeckProgressFill.style.width = (((index + 1) / QUESTIONS.length) * 100) + '%';
+
+        elBadgeQnum.textContent = 'প্রশ্ন ' + toBn(index + 1) + ' / ' + toBn(QUESTIONS.length);
+        elBadgeTopic.textContent = q.topic;
+        elBadgeMarks.textContent = toBn(q.marks) + ' নম্বর';
+
+        elBadgeTier.className = 'badge badge-tier-' + q.tier;
+        elBadgeTier.textContent = q.tierLabel;
+
+        elQuestionVisual.innerHTML = q.visualHtml || '';
+        elQuestionVisual.style.display = q.visualHtml ? 'block' : 'none';
+        elQuestionText.innerHTML = q.text;
+
+        if (q.hint) {
+          elHintArea.style.display = 'block';
+          elBtnHint.disabled = false;
+          elBtnHintLabel.textContent = 'সহায়ক সূত্র দেখো';
+          elHintContent.textContent = q.hint;
+          elHintContent.classList.remove('visible');
+        } else {
+          elHintArea.style.display = 'none';
+          elHintContent.classList.remove('visible');
+        }
+
+        elLockBanner.classList.remove('visible');
+
+        elOptionsGrid.innerHTML = '';
+        q.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.setAttribute('data-idx', String(optIdx));
+          btn.innerHTML =
+            '<span class="option-letter">' + OPTION_LABELS[optIdx] + '</span>' +
+            '<span>' + optText + '</span>';
+          btn.addEventListener('click', function () {
+            handleOptionSelect(optIdx, btn);
+          });
+          elOptionsGrid.appendChild(btn);
+        });
+
+        updateTimerVisuals(state.remainingSeconds, q.timeLimitSeconds);
+      }
+
+      function startQuestionTimer() {
+        clearAllTimers();
+        const q = QUESTIONS[state.currentIndex];
+        state.timerId = setInterval(function () {
+          if (state.isTransitioning) return;
+          state.remainingSeconds -= 1;
+          updateTimerVisuals(state.remainingSeconds, q.timeLimitSeconds);
+          if (state.remainingSeconds <= 0) {
+            handleTimeout();
+          }
+        }, 1000);
+      }
+
+      function renderQuestion(index, withFlip) {
+        clearAllTimers();
+        if (!withFlip) {
+          state.isTransitioning = false;
+          elFlipper.classList.remove('is-flipped-mid', 'is-settling');
+          populateCardContent(index);
+          startQuestionTimer();
+          return;
+        }
+
+        // True 3D Double-Sided Card Flip Transition (Height-locked for zero mobile jitter)
+        const lockedH = elFlipper.offsetHeight;
+        if (lockedH > 0) {
+          elFlipper.style.minHeight = lockedH + 'px';
+        }
+        elBackNextNum.textContent = 'প্রশ্ন ' + toBn(index + 1) + ' / ' + toBn(QUESTIONS.length);
+        elFlipper.classList.remove('is-settling');
+        elFlipper.classList.add('is-flipped-mid');
+
+        state.flipTimeoutId = setTimeout(function () {
+          populateCardContent(index);
+
+          state.flipTimeoutId = setTimeout(function () {
+            elFlipper.classList.remove('is-flipped-mid');
+            elFlipper.classList.add('is-settling');
+
+            state.flipTimeoutId = setTimeout(function () {
+              elFlipper.classList.remove('is-settling');
+              elFlipper.style.minHeight = '';
+              if (window.scrollY > 12) {
+                window.scrollTo(0, 0);
+              }
+              state.isTransitioning = false;
+              startQuestionTimer();
+            }, 500);
+          }, 130);
+        }, 420);
+      }
+
+      function handleOptionSelect(selectedIndex, clickedBtn) {
+        if (state.isTransitioning) return;
+        state.isTransitioning = true;
+        clearAllTimers();
+        disableQuizControls();
+
+        clickedBtn.classList.add('selected');
+
+        const q = QUESTIONS[state.currentIndex];
+        const elapsedSec = Math.min(
+          q.timeLimitSeconds,
+          Math.max(1, Math.round((Date.now() - state.questionStartMs) / 1000))
+        );
+
+        state.responses.push({
+          questionId: q.id,
+          selectedIndex: selectedIndex,
+          isCorrect: selectedIndex === q.correctIndex,
+          timedOut: false,
+          usedHint: state.currentHintUsed,
+          timeSpentSeconds: elapsedSec
+        });
+
+        state.transitionTimeoutId = setTimeout(function () {
+          advanceOrFinish();
+        }, 420);
+      }
+
+      function handleTimeout() {
+        if (state.isTransitioning) return;
+        state.isTransitioning = true;
+        clearAllTimers();
+        disableQuizControls();
+
+        elLockBanner.classList.add('visible');
+
+        const q = QUESTIONS[state.currentIndex];
+        state.responses.push({
+          questionId: q.id,
+          selectedIndex: null,
+          isCorrect: false,
+          timedOut: true,
+          usedHint: state.currentHintUsed,
+          timeSpentSeconds: q.timeLimitSeconds
+        });
+
+        state.transitionTimeoutId = setTimeout(function () {
+          advanceOrFinish();
+        }, 1150);
+      }
+
+      function advanceOrFinish() {
+        if (state.currentIndex + 1 < QUESTIONS.length) {
+          state.currentIndex += 1;
+          renderQuestion(state.currentIndex, true);
+        } else {
+          finishExam();
+        }
+      }
+
+      function computeSummary() {
+        let earnedMarks = 0;
+        let totalMarks = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let timeoutCount = 0;
+        let totalTimeSec = 0;
+        let hintsUsedCount = 0;
+
+        const chStats = {
+          1: { earned: 0, total: 0, label: 'অধ্যায় ১ (সংখ্যা ও স্থানীয় মান)' },
+          2: { earned: 0, total: 0, label: 'অধ্যায় ২ (যোগ ও বিয়োগ)' },
+          3: { earned: 0, total: 0, label: 'অধ্যায় ১ ও ২ (সমন্বিত)' }
+        };
+        const tierStats = {
+          1: { earned: 0, total: 0, label: 'সহজ স্তর' },
+          2: { earned: 0, total: 0, label: 'মধ্যম স্তর' },
+          3: { earned: 0, total: 0, label: 'চ্যালেঞ্জ স্তর' }
+        };
+
+        QUESTIONS.forEach(function (q, i) {
+          const resp = state.responses[i];
+          totalMarks += q.marks;
+          chStats[q.part].total += q.marks;
+          tierStats[q.tier].total += q.marks;
+
+          if (!resp) return;
+          totalTimeSec += resp.timeSpentSeconds;
+          if (resp.usedHint) hintsUsedCount += 1;
+
+          if (resp.timedOut) {
+            timeoutCount += 1;
+          } else if (resp.isCorrect) {
+            correctCount += 1;
+            earnedMarks += q.marks;
+            chStats[q.part].earned += q.marks;
+            tierStats[q.tier].earned += q.marks;
+          } else {
+            wrongCount += 1;
+          }
+        });
+
+        const pct = totalMarks > 0 ? Math.round((earnedMarks / totalMarks) * 100) : 0;
+
+        const chRates = [1, 2, 3].map(function (k) {
+          const c = chStats[k];
+          return { key: k, label: c.label, rate: c.total > 0 ? c.earned / c.total : 0 };
+        });
+        chRates.sort(function (a, b) { return b.rate - a.rate; });
+        const strongest = chRates[0];
+        const weakest = chRates[chRates.length - 1];
+
+        let diagnosis = '';
+        if (pct >= 85) {
+          diagnosis = 'অধ্যায় ১ ও ২-এর মূল ধারণা বেশ দৃঢ়। ' + strongest.label + ' অংশে সবচেয়ে ভালো দক্ষতা দেখা গেছে।';
+        } else if (pct >= 65) {
+          diagnosis = 'মৌলিক ধারণা ভালো, তবে ' + weakest.label + ' অংশে আরও অনুশীলন করলে ফলাফল আরও উন্নত হবে।';
+        } else {
+          diagnosis = weakest.label + ' এবং হাতে-কলমে ধাপ মিলিয়ে হিসাব করার অভ্যাসে আরও মনোযোগ দেওয়া প্রয়োজন।';
+        }
+        if (timeoutCount >= 4) {
+          diagnosis += ' ' + toBn(timeoutCount) + 'টি প্রশ্নে সময় শেষ হয়ে গেছে — খাতায় দ্রুত হিসাব সাজানোর চর্চা করতে হবে।';
+        }
+
+        return {
+          earnedMarks: earnedMarks,
+          totalMarks: totalMarks,
+          pct: pct,
+          correctCount: correctCount,
+          wrongCount: wrongCount,
+          timeoutCount: timeoutCount,
+          totalTimeSec: totalTimeSec,
+          hintsUsedCount: hintsUsedCount,
+          chStats: chStats,
+          tierStats: tierStats,
+          diagnosis: diagnosis
+        };
+      }
+
+      function buildTeacherReportText(summary) {
+        const qLine = QUESTIONS.map(function (q, i) {
+          const r = state.responses[i];
+          const mark = !r || r.timedOut ? 'সময়-শেষ' : (r.isCorrect ? 'সঠিক' : 'ভুল');
+          return toBn(q.id) + ':' + mark;
+        }).join(', ');
+
+        return [
+          'প্রাথমিক গণিত মূল্যায়ন রিপোর্ট — চতুর্থ শ্রেণি (অধ্যায় ১ ও ২)',
+          'শিক্ষার্থীর নাম: ' + state.studentName,
+          'প্রাপ্ত নম্বর: ' + toBn(summary.earnedMarks) + ' / ' + toBn(summary.totalMarks) + ' (' + toBn(summary.pct) + '%)',
+          'সঠিক: ' + toBn(summary.correctCount) + 'টি | ভুল: ' + toBn(summary.wrongCount) + 'টি | সময় শেষ: ' + toBn(summary.timeoutCount) + 'টি',
+          'মোট সময়: ' + formatDurationBn(summary.totalTimeSec) + ' | সূত্র ব্যবহার: ' + toBn(summary.hintsUsedCount) + 'টি প্রশ্নে',
+          'অধ্যায়ভিত্তিক নম্বর:',
+          '- অধ্যায় ১: ' + toBn(summary.chStats[1].earned) + ' / ' + toBn(summary.chStats[1].total),
+          '- অধ্যায় ২: ' + toBn(summary.chStats[2].earned) + ' / ' + toBn(summary.chStats[2].total),
+          '- সমন্বিত অংশ: ' + toBn(summary.chStats[3].earned) + ' / ' + toBn(summary.chStats[3].total),
+          'স্তরভিত্তিক নম্বর:',
+          '- সহজ: ' + toBn(summary.tierStats[1].earned) + ' / ' + toBn(summary.tierStats[1].total) + ' | মধ্যম: ' + toBn(summary.tierStats[2].earned) + ' / ' + toBn(summary.tierStats[2].total) + ' | চ্যালেঞ্জ: ' + toBn(summary.tierStats[3].earned) + ' / ' + toBn(summary.tierStats[3].total),
+          'পর্যবেক্ষণ: ' + summary.diagnosis,
+          'প্রশ্নভিত্তিক অবস্থা: ' + qLine
+        ].join('\n');
+      }
+
+      function buildDownloadableHtmlReport(summary) {
+        const nowStr = state.completedAt || new Date().toLocaleString('bn-BD');
+        const rowsHtml = QUESTIONS.map(function (q, i) {
+          const r = state.responses[i] || { selectedIndex: null, isCorrect: false, timedOut: true, usedHint: false, timeSpentSeconds: q.timeLimitSeconds };
+          const statusTxt = r.timedOut ? 'সময় শেষ' : (r.isCorrect ? 'সঠিক' : 'ভুল');
+          const statusClr = r.timedOut ? '#C87D18' : (r.isCorrect ? '#25643B' : '#B83B3B');
+          const userAns = r.timedOut ? 'উত্তর দেওয়া হয়নি' : (OPTION_LABELS[r.selectedIndex] + ') ' + q.options[r.selectedIndex]);
+          const corrAns = OPTION_LABELS[q.correctIndex] + ') ' + q.options[q.correctIndex];
+          const hintTxt = q.hint ? (r.usedHint ? 'হ্যাঁ' : 'না') : '—';
+          return (
+            '<tr>' +
+              '<td style="text-align:center;font-weight:700;">' + toBn(q.id) + '</td>' +
+              '<td>' + escapeHtml(q.plainText) + '<div style="margin-top:4px;font-size:12px;color:#46544D;">ব্যাখ্যা: ' + escapeHtml(q.explanation) + '</div></td>' +
+              '<td>' + escapeHtml(userAns) + '</td>' +
+              '<td>' + escapeHtml(corrAns) + '</td>' +
+              '<td style="text-align:center;font-weight:700;color:' + statusClr + ';">' + statusTxt + '</td>' +
+              '<td style="text-align:center;">' + toBn(r.timeSpentSeconds) + ' সে.</td>' +
+              '<td style="text-align:center;">' + hintTxt + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        return (
+          '<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8" />' +
+          '<meta name="viewport" content="width=device-width,initial-scale=1.0" />' +
+          '<title>উত্তরপত্র — ' + escapeHtml(state.studentName) + '</title>' +
+          '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />' +
+          '<style>' +
+            'body{font-family:"Noto Sans Bengali",sans-serif;background:#F5F3EC;color:#18221D;margin:0;padding:18px;line-height:1.6;}' +
+            '.sheet{max-width:960px;margin:0 auto;background:#fff;border:1px solid #E2DDD0;border-radius:16px;padding:24px;}' +
+            '.top-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;}' +
+            'h1{font-size:21px;margin:0;color:#25643B;}' +
+            '.print-btn{background:#25643B;color:#fff;border:none;border-radius:10px;padding:10px 18px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;}' +
+            '.meta{font-size:14px;color:#46544D;margin-bottom:18px;}' +
+            '.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:18px;}' +
+            '.tile{background:#F5F3EC;border:1px solid #E2DDD0;border-radius:10px;padding:10px;text-align:center;font-size:13px;}' +
+            '.tile b{display:block;font-size:17px;color:#25643B;margin-bottom:2px;}' +
+            '.diag{background:#F2F7F3;border-left:4px solid #25643B;padding:12px 14px;border-radius:8px;margin-bottom:20px;font-size:14px;}' +
+            'table{width:100%;border-collapse:collapse;font-size:13px;}' +
+            'th,td{border:1px solid #DDD8CB;padding:8px 9px;vertical-align:top;text-align:left;}' +
+            'th{background:#E9F3EC;color:#1A4B2B;font-weight:700;}' +
+            '@media print{body{background:#fff;padding:0;}.sheet{border:none;padding:0;}.print-btn{display:none;}}' +
+          '</style></head><body><div class="sheet">' +
+            '<div class="top-bar">' +
+              '<h1>প্রাথমিক গণিত মূল্যায়ন — সম্পূর্ণ উত্তরপত্র</h1>' +
+              '<button class="print-btn" onclick="window.print()">প্রিন্ট / PDF সংরক্ষণ</button>' +
+            '</div>' +
+            '<div class="meta">শিক্ষার্থীর নাম: <strong>' + escapeHtml(state.studentName) + '</strong> &nbsp;|&nbsp; চতুর্থ শ্রেণি (অধ্যায় ১ ও ২) &nbsp;|&nbsp; তারিখ ও সময়: ' + escapeHtml(nowStr) + '</div>' +
+            '<div class="grid">' +
+              '<div class="tile"><b>' + toBn(summary.earnedMarks) + ' / ' + toBn(summary.totalMarks) + ' (' + toBn(summary.pct) + '%)</b>প্রাপ্ত নম্বর</div>' +
+              '<div class="tile"><b>' + toBn(summary.correctCount) + 'টি</b>সঠিক উত্তর</div>' +
+              '<div class="tile"><b>' + toBn(summary.wrongCount) + 'টি</b>ভুল উত্তর</div>' +
+              '<div class="tile"><b>' + toBn(summary.timeoutCount) + 'টি</b>সময় শেষ</div>' +
+              '<div class="tile"><b>' + formatDurationBn(summary.totalTimeSec) + '</b>মোট সময়</div>' +
+              '<div class="tile"><b>' + toBn(summary.hintsUsedCount) + 'টি</b>সূত্র ব্যবহার</div>' +
+            '</div>' +
+            '<div class="diag"><strong>মূল্যায়ন পর্যবেক্ষণ:</strong> ' + escapeHtml(summary.diagnosis) + '<br/>' +
+              'অধ্যায় ১: ' + toBn(summary.chStats[1].earned) + '/' + toBn(summary.chStats[1].total) + ' &nbsp;|&nbsp; ' +
+              'অধ্যায় ২: ' + toBn(summary.chStats[2].earned) + '/' + toBn(summary.chStats[2].total) + ' &nbsp;|&nbsp; ' +
+              'সমন্বিত অংশ: ' + toBn(summary.chStats[3].earned) + '/' + toBn(summary.chStats[3].total) +
+            '</div>' +
+            '<table><thead><tr>' +
+              '<th style="width:42px;text-align:center;">নং</th>' +
+              '<th>প্রশ্ন ও ব্যাখ্যা</th>' +
+              '<th style="width:120px;">শিক্ষার্থীর উত্তর</th>' +
+              '<th style="width:120px;">সঠিক উত্তর</th>' +
+              '<th style="width:74px;text-align:center;">অবস্থা</th>' +
+              '<th style="width:68px;text-align:center;">সময়</th>' +
+              '<th style="width:54px;text-align:center;">সূত্র</th>' +
+            '</tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+          '</div></body></html>'
+        );
+      }
+
+      function triggerBlobDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      }
+
+      function wrapCanvasText(ctx, text, maxWidth) {
+        const words = String(text || '').split(/\s+/);
+        const lines = [];
+        let current = '';
+        for (let i = 0; i < words.length; i++) {
+          const w = words[i];
+          if (!w) continue;
+          const test = current ? (current + ' ' + w) : w;
+          if (ctx.measureText(test).width > maxWidth && current) {
+            lines.push(current);
+            current = w;
+          } else {
+            current = test;
+          }
+        }
+        if (current) lines.push(current);
+        return lines.length ? lines : [''];
+      }
+
+      function drawReportCardPageCanvas(summary) {
+        const canvas = document.createElement('canvas');
+        const W = 1240;
+        const H = 1754;
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        const font = '"Noto Sans Bengali", sans-serif';
+
+        // Outer Page Background
+        ctx.fillStyle = '#F5F3EC';
+        ctx.fillRect(0, 0, W, H);
+
+        // Main White Sheet
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#DFD9CA';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(48, 48, W - 96, H - 96, 26);
+        ctx.fill();
+        ctx.stroke();
+
+        // Top Accent Bar
+        ctx.fillStyle = '#25643B';
+        ctx.beginPath();
+        ctx.roundRect(48, 48, W - 96, 16, [26, 26, 0, 0]);
+        ctx.fill();
+
+        // Header
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#25643B';
+        ctx.font = '700 28px ' + font;
+        ctx.fillText('প্রাথমিক গণিত মূল্যায়ন — চতুর্থ শ্রেণি (অধ্যায় ১ ও ২)', W / 2, 130);
+
+        ctx.fillStyle = '#18221D';
+        ctx.font = '700 44px ' + font;
+        ctx.fillText('রিপোর্ট কার্ড ও সম্পূর্ণ উত্তরপত্র', W / 2, 192);
+
+        const nowStr = state.completedAt || new Date().toLocaleString('bn-BD');
+        ctx.fillStyle = '#46544D';
+        ctx.font = '600 28px ' + font;
+        ctx.fillText('শিক্ষার্থীর নাম: ' + state.studentName, W / 2, 248);
+
+        ctx.fillStyle = '#68766F';
+        ctx.font = '500 21px ' + font;
+        ctx.fillText('তারিখ ও সময়: ' + nowStr, W / 2, 286);
+
+        // Score Hero Box
+        ctx.fillStyle = '#E9F3EC';
+        ctx.strokeStyle = '#C2DBCA';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(240, 320, W - 480, 148, 22);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#25643B';
+        ctx.font = '700 72px ' + font;
+        ctx.fillText(toBn(summary.earnedMarks) + ' / ' + toBn(summary.totalMarks), W / 2, 404);
+
+        ctx.fillStyle = '#1A4B2B';
+        ctx.font = '700 28px ' + font;
+        ctx.fillText('মোট প্রাপ্ত নম্বর: ' + toBn(summary.pct) + '%', W / 2, 448);
+
+        // 5 Stat Tiles
+        const stats = [
+          { lbl: 'সঠিক উত্তর', val: toBn(summary.correctCount) + 'টি', clr: '#25643B' },
+          { lbl: 'ভুল উত্তর', val: toBn(summary.wrongCount) + 'টি', clr: '#B83B3B' },
+          { lbl: 'সময় শেষ', val: toBn(summary.timeoutCount) + 'টি', clr: '#C87D18' },
+          { lbl: 'মোট সময়', val: formatClockBn(summary.totalTimeSec), clr: '#18221D' },
+          { lbl: 'সূত্র ব্যবহার', val: toBn(summary.hintsUsedCount) + 'টি', clr: '#18221D' }
+        ];
+        const tileW = 204;
+        const tileGap = 14;
+        const tileStartX = (W - (tileW * 5 + tileGap * 4)) / 2;
+        stats.forEach(function (st, idx) {
+          const x = tileStartX + idx * (tileW + tileGap);
+          ctx.fillStyle = '#F7F5EF';
+          ctx.strokeStyle = '#E2DDD0';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(x, 504, tileW, 108, 16);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = st.clr;
+          ctx.font = '700 32px ' + font;
+          ctx.fillText(st.val, x + tileW / 2, 558);
+
+          ctx.fillStyle = '#68766F';
+          ctx.font = '600 20px ' + font;
+          ctx.fillText(st.lbl, x + tileW / 2, 594);
+        });
+
+        // Diagnosis Box
+        ctx.fillStyle = '#F2F7F3';
+        ctx.strokeStyle = '#C7DFCE';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(96, 646, W - 192, 134, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#25643B';
+        ctx.fillRect(96, 646, 8, 134);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#1A4B2B';
+        ctx.font = '700 23px ' + font;
+        ctx.fillText('মূল্যায়ন পর্যবেক্ষণ', 124, 686);
+
+        ctx.fillStyle = '#18221D';
+        ctx.font = '500 22px ' + font;
+        const diagLines = wrapCanvasText(ctx, summary.diagnosis, W - 250);
+        diagLines.slice(0, 2).forEach(function (ln, li) {
+          ctx.fillText(ln, 124, 722 + li * 34);
+        });
+
+        // Chapter & Tier Breakdown Cards
+        const colW = (W - 192 - 24) / 2;
+        [0, 1].forEach(function (ci) {
+          const bx = 96 + ci * (colW + 24);
+          ctx.fillStyle = '#F7F5EF';
+          ctx.strokeStyle = '#E2DDD0';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(bx, 814, colW, 210, 16);
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        ctx.fillStyle = '#18221D';
+        ctx.font = '700 24px ' + font;
+        ctx.fillText('অধ্যায়ভিত্তিক ফলাফল', 120, 858);
+        ctx.fillText('স্তরভিত্তিক ফলাফল', 120 + colW + 24, 858);
+
+        const leftRows = [
+          ['অধ্যায় ১ (সংখ্যা ও স্থানীয় মান)', toBn(summary.chStats[1].earned) + ' / ' + toBn(summary.chStats[1].total)],
+          ['অধ্যায় ২ (যোগ ও বিয়োগ)', toBn(summary.chStats[2].earned) + ' / ' + toBn(summary.chStats[2].total)],
+          ['অধ্যায় ১ ও ২ (সমন্বিত)', toBn(summary.chStats[3].earned) + ' / ' + toBn(summary.chStats[3].total)]
+        ];
+        const rightRows = [
+          ['সহজ স্তর (১০টি প্রশ্ন)', toBn(summary.tierStats[1].earned) + ' / ' + toBn(summary.tierStats[1].total)],
+          ['মধ্যম স্তর (৯টি প্রশ্ন)', toBn(summary.tierStats[2].earned) + ' / ' + toBn(summary.tierStats[2].total)],
+          ['চ্যালেঞ্জ স্তর (১১টি প্রশ্ন)', toBn(summary.tierStats[3].earned) + ' / ' + toBn(summary.tierStats[3].total)]
+        ];
+
+        for (let r = 0; r < 3; r++) {
+          const ry = 906 + r * 44;
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#46544D';
+          ctx.font = '600 21px ' + font;
+          ctx.fillText(leftRows[r][0], 120, ry);
+          ctx.fillText(rightRows[r][0], 120 + colW + 24, ry);
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#25643B';
+          ctx.font = '700 22px ' + font;
+          ctx.fillText(leftRows[r][1], 96 + colW - 24, ry);
+          ctx.fillText(rightRows[r][1], W - 120, ry);
+        }
+
+        // 30-Question Visual Map (10 x 3)
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#18221D';
+        ctx.font = '700 25px ' + font;
+        ctx.fillText('৩০টি প্রশ্নের উত্তর-চিত্র', 96, 1084);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#46544D';
+        ctx.font = '600 20px ' + font;
+        ctx.fillText('সবুজ = সঠিক   |   লাল = ভুল   |   কমলা = সময় শেষ', W - 96, 1084);
+
+        const cellW = 94;
+        const cellH = 78;
+        const gap = 12;
+        const gridStartX = (W - (10 * cellW + 9 * gap)) / 2;
+        const gridStartY = 1114;
+
+        QUESTIONS.forEach(function (q, i) {
+          const r = state.responses[i];
+          const col = i % 10;
+          const row = Math.floor(i / 10);
+          const x = gridStartX + col * (cellW + gap);
+          const y = gridStartY + row * (cellH + gap);
+
+          let bg = '#FDF1F1', bd = '#F0C2C2', fg = '#B83B3B';
+          if (!r || r.timedOut) {
+            bg = '#FDF6EC'; bd = '#F2D7AF'; fg = '#C87D18';
+          } else if (r.isCorrect) {
+            bg = '#EBF5EE'; bd = '#B9DEC3'; fg = '#25643B';
+          }
+
+          ctx.fillStyle = bg;
+          ctx.strokeStyle = bd;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(x, y, cellW, cellH, 12);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = fg;
+          ctx.font = '700 28px ' + font;
+          ctx.textAlign = 'center';
+          ctx.fillText(toBn(q.id), x + cellW / 2, y + 49);
+        });
+
+        // Footer Note
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#68766F';
+        ctx.font = '600 21px ' + font;
+        ctx.fillText('পৃষ্ঠা ১ — পরবর্তী পৃষ্ঠাগুলোতে ৩০টি প্রশ্নের সম্পূর্ণ উত্তরপত্র ও ব্যাখ্যা সংযুক্ত আছে।', W / 2, 1656);
+
+        return canvas;
+      }
+
+      function drawAnswerSheetPageCanvases(summary) {
+        const W = 1240;
+        const H = 1754;
+        const font = '"Noto Sans Bengali", sans-serif';
+        const pages = [];
+
+        const colX = [60, 122, 690, 882, 1068, 1180];
+        const marginBottom = 1664;
+
+        function startNewPage(pageNum) {
+          const canvas = document.createElement('canvas');
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext('2d');
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, W, H);
+
+          // Top Accent Strip
+          ctx.fillStyle = '#25643B';
+          ctx.fillRect(0, 0, W, 12);
+
+          // Header
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#25643B';
+          ctx.font = '700 26px ' + font;
+          ctx.fillText('সম্পূর্ণ উত্তরপত্র ও ব্যাখ্যা — ' + state.studentName, 60, 62);
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#46544D';
+          ctx.font = '600 21px ' + font;
+          ctx.fillText('প্রাপ্ত নম্বর: ' + toBn(summary.earnedMarks) + '/' + toBn(summary.totalMarks) + ' (' + toBn(summary.pct) + '%)   |   পৃষ্ঠা ' + toBn(pageNum), W - 60, 62);
+
+          // Table Header Bar
+          const thY = 86;
+          const thH = 48;
+          ctx.fillStyle = '#E9F3EC';
+          ctx.fillRect(60, thY, W - 120, thH);
+          ctx.strokeStyle = '#C4DBCB';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(60, thY, W - 120, thH);
+
+          ctx.fillStyle = '#1A4B2B';
+          ctx.font = '700 20px ' + font;
+          ctx.textAlign = 'center';
+          ctx.fillText('নং', (colX[0] + colX[1]) / 2, thY + 31);
+          ctx.textAlign = 'left';
+          ctx.fillText('প্রশ্ন ও ব্যাখ্যা', colX[1] + 12, thY + 31);
+          ctx.fillText('শিক্ষার্থীর উত্তর', colX[2] + 10, thY + 31);
+          ctx.fillText('সঠিক উত্তর', colX[3] + 10, thY + 31);
+          ctx.textAlign = 'center';
+          ctx.fillText('অবস্থা', (colX[4] + colX[5]) / 2, thY + 31);
+
+          pages.push(canvas);
+          return { ctx: ctx, cursorY: thY + thH };
+        }
+
+        let pageNum = 2;
+        let cur = startNewPage(pageNum);
+
+        QUESTIONS.forEach(function (q, i) {
+          const r = state.responses[i] || { selectedIndex: null, isCorrect: false, timedOut: true, usedHint: false, timeSpentSeconds: q.timeLimitSeconds };
+          const statusTxt = r.timedOut ? 'সময় শেষ' : (r.isCorrect ? 'সঠিক' : 'ভুল');
+          const statusBg = r.timedOut ? '#FDF6EC' : (r.isCorrect ? '#EBF5EE' : '#FDF1F1');
+          const statusClr = r.timedOut ? '#C87D18' : (r.isCorrect ? '#25643B' : '#B83B3B');
+          const userAns = r.timedOut ? 'উত্তর দেওয়া হয়নি' : (OPTION_LABELS[r.selectedIndex] + ') ' + q.options[r.selectedIndex]);
+          const corrAns = OPTION_LABELS[q.correctIndex] + ') ' + q.options[q.correctIndex];
+
+          cur.ctx.font = '600 18.5px ' + font;
+          const qLines = wrapCanvasText(cur.ctx, q.plainText, (colX[2] - colX[1]) - 24);
+          cur.ctx.font = '400 16.5px ' + font;
+          const expLines = wrapCanvasText(cur.ctx, 'ব্যাখ্যা: ' + q.explanation, (colX[2] - colX[1]) - 24);
+          cur.ctx.font = '600 18px ' + font;
+          const uLines = wrapCanvasText(cur.ctx, userAns, (colX[3] - colX[2]) - 18);
+          const cLines = wrapCanvasText(cur.ctx, corrAns, (colX[4] - colX[3]) - 18);
+
+          const textHeight = qLines.length * 25 + 6 + expLines.length * 22;
+          const ansHeight = Math.max(uLines.length, cLines.length) * 24 + 28;
+          const rowH = Math.max(76, Math.max(textHeight, ansHeight) + 22);
+
+          if (cur.cursorY + rowH > marginBottom) {
+            pageNum += 1;
+            cur = startNewPage(pageNum);
+          }
+
+          const ctx = cur.ctx;
+          const y = cur.cursorY;
+
+          // Zebra row background
+          if (i % 2 === 1) {
+            ctx.fillStyle = '#FAF9F5';
+            ctx.fillRect(60, y, W - 120, rowH);
+          }
+
+          // Row borders
+          ctx.strokeStyle = '#E0DACB';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(60, y, W - 120, rowH);
+          for (let c = 1; c < 5; c++) {
+            ctx.beginPath();
+            ctx.moveTo(colX[c], y);
+            ctx.lineTo(colX[c], y + rowH);
+            ctx.stroke();
+          }
+
+          // Q Number
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#18221D';
+          ctx.font = '700 20px ' + font;
+          ctx.fillText(toBn(q.id), (colX[0] + colX[1]) / 2, y + 34);
+
+          // Question & Explanation
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#18221D';
+          ctx.font = '600 18.5px ' + font;
+          let ty = y + 27;
+          qLines.forEach(function (ln) {
+            ctx.fillText(ln, colX[1] + 12, ty);
+            ty += 25;
+          });
+          ty += 4;
+          ctx.fillStyle = '#46544D';
+          ctx.font = '400 16.5px ' + font;
+          expLines.forEach(function (ln) {
+            ctx.fillText(ln, colX[1] + 12, ty);
+            ty += 22;
+          });
+
+          // Student Answer
+          ctx.fillStyle = r.isCorrect ? '#25643B' : (r.timedOut ? '#C87D18' : '#B83B3B');
+          ctx.font = '600 18px ' + font;
+          uLines.forEach(function (ln, li) {
+            ctx.fillText(ln, colX[2] + 10, y + 30 + li * 24);
+          });
+
+          // Correct Answer
+          ctx.fillStyle = '#18221D';
+          ctx.font = '600 18px ' + font;
+          cLines.forEach(function (ln, li) {
+            ctx.fillText(ln, colX[3] + 10, y + 30 + li * 24);
+          });
+
+          // Status Pill + Time
+          const pillW = 92;
+          const pillH = 30;
+          const pillX = (colX[4] + colX[5]) / 2 - pillW / 2;
+          const pillY = y + 14;
+          ctx.fillStyle = statusBg;
+          ctx.beginPath();
+          ctx.roundRect(pillX, pillY, pillW, pillH, 8);
+          ctx.fill();
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = statusClr;
+          ctx.font = '700 17px ' + font;
+          ctx.fillText(statusTxt, (colX[4] + colX[5]) / 2, pillY + 21);
+
+          ctx.fillStyle = '#68766F';
+          ctx.font = '500 15.5px ' + font;
+          ctx.fillText(toBn(r.timeSpentSeconds) + ' সে.', (colX[4] + colX[5]) / 2, pillY + 52);
+
+          cur.cursorY += rowH;
+        });
+
+        return pages;
+      }
+
+      function buildCombinedPdfBlob(summary) {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          return null;
+        }
+        const jsPDFCtor = window.jspdf.jsPDF;
+        const doc = new jsPDFCtor({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+
+        const page1 = drawReportCardPageCanvas(summary);
+        doc.addImage(page1.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+
+        const ansPages = drawAnswerSheetPageCanvases(summary);
+        ansPages.forEach(function (c) {
+          doc.addPage('a4', 'portrait');
+          doc.addImage(c.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+        });
+
+        return doc.output('blob');
+      }
+
+      function prebuildCombinedPdf(summary) {
+        state.cachedPdfBlob = null;
+        const safeName = state.studentName.replace(/[^a-zA-Z0-9ঀ-৿_-]/g, '_') || 'student';
+        state.cachedPdfFilename = safeName + '_math_report_and_answers.pdf';
+
+        function runBuild() {
+          try {
+            state.cachedPdfBlob = buildCombinedPdfBlob(summary);
+          } catch (e) {
+            state.cachedPdfBlob = null;
+          }
+        }
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () {
+            setTimeout(runBuild, 60);
+          });
+        } else {
+          setTimeout(runBuild, 120);
+        }
+      }
+
+      function handleUnifiedPdfShareAndDownload(summary) {
+        let blob = state.cachedPdfBlob;
+        const safeName = state.studentName.replace(/[^a-zA-Z0-9ঀ-৿_-]/g, '_') || 'student';
+        const fileName = state.cachedPdfFilename || (safeName + '_math_report_and_answers.pdf');
+
+        if (!blob) {
+          elBtnPdfWhatsappLabel.textContent = 'PDF তৈরি হচ্ছে...';
+          try {
+            blob = buildCombinedPdfBlob(summary);
+            state.cachedPdfBlob = blob;
+          } catch (e) {
+            blob = null;
+          }
+          elBtnPdfWhatsappLabel.textContent = 'PDF ডাউনলোড ও হোয়াটসঅ্যাপে পাঠাও';
+        }
+
+        if (!blob) {
+          // Graceful fallback if jsPDF CDN was unreachable offline
+          const htmlContent = buildDownloadableHtmlReport(summary);
+          const htmlBlob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+          triggerBlobDownload(htmlBlob, safeName + '_math_report.html');
+          showActionFeedback('অফলাইন থাকায় উত্তরপত্র (HTML) ডাউনলোড হয়েছে। ফাইলটি খুলে প্রিন্ট বা PDF সংরক্ষণ করতে পারো।');
+          return;
+        }
+
+        // On mobile browsers with Web Share Level 2, share the complete PDF straight to WhatsApp AND save a copy
+        try {
+          const pdfFile = new File([blob], fileName, { type: 'application/pdf' });
+          if (navigator.canShare && navigator.canShare({ files: [pdfFile] }) && typeof navigator.share === 'function') {
+            navigator.share({
+              files: [pdfFile],
+              title: 'প্রাথমিক গণিত মূল্যায়ন রিপোর্ট ও উত্তরপত্র — ' + state.studentName,
+              text: 'শিক্ষার্থী: ' + state.studentName + ' | প্রাপ্ত নম্বর: ' + toBn(summary.earnedMarks) + ' / ' + toBn(summary.totalMarks) + ' (' + toBn(summary.pct) + '%)'
+            }).then(function () {
+              triggerBlobDownload(blob, fileName);
+              showActionFeedback('রিপোর্ট কার্ড ও সম্পূর্ণ উত্তরপত্র (PDF) হোয়াটসঅ্যাপে শেয়ার ও সংরক্ষণ সম্পন্ন হয়েছে।');
+            }).catch(function () {
+              triggerBlobDownload(blob, fileName);
+              showActionFeedback('সম্পূর্ণ রিপোর্ট কার্ড ও উত্তরপত্র (PDF) ডাউনলোড হয়েছে। এখন হোয়াটসঅ্যাপে শিক্ষককে ফাইলটি পাঠিয়ে দাও।');
+            });
+            return;
+          }
+        } catch (e) {
+          // Fall through to standard download
+        }
+
+        triggerBlobDownload(blob, fileName);
+        showActionFeedback('সম্পূর্ণ রিপোর্ট কার্ড ও উত্তরপত্র (PDF) ডাউনলোড হয়েছে। এখন হোয়াটসঅ্যাপে শিক্ষককে ফাইলটি পাঠিয়ে দাও।');
+      }
+
+      function openWhatsAppReport(summary) {
+        const reportText = buildTeacherReportText(summary);
+        const waUrl = 'https://wa.me/?text=' + encodeURIComponent(reportText);
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        showActionFeedback('হোয়াটসঅ্যাপ খোলা হয়েছে। শিক্ষকের নাম নির্বাচন করে পাঠিয়ে দাও।');
+      }
+
+      function showActionFeedback(msg) {
+        elCopyFeedback.textContent = msg;
+        elCopyFeedback.classList.add('visible');
+      }
+
+      function renderQmap() {
+        elQmapGrid.innerHTML = '';
+        QUESTIONS.forEach(function (q, i) {
+          const r = state.responses[i];
+          const div = document.createElement('div');
+          let cls = 'bad';
+          if (!r || r.timedOut) cls = 'timeout';
+          else if (r.isCorrect) cls = 'ok';
+          div.className = 'qmap-cell ' + cls;
+          div.textContent = toBn(q.id);
+          elQmapGrid.appendChild(div);
+        });
+      }
+
+      function renderReviewList() {
+        elReviewList.innerHTML = '';
+        QUESTIONS.forEach(function (q, i) {
+          const resp = state.responses[i] || {
+            selectedIndex: null, isCorrect: false, timedOut: true, usedHint: false, timeSpentSeconds: q.timeLimitSeconds
+          };
+
+          let statusClass = 'is-wrong';
+          let badgeClass = 'bad';
+          let statusText = 'ভুল উত্তর';
+          let statusIcon = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+
+          if (resp.timedOut) {
+            statusClass = 'is-timeout';
+            badgeClass = 'timeout';
+            statusText = 'সময় শেষ';
+            statusIcon = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>';
+          } else if (resp.isCorrect) {
+            statusClass = 'is-correct';
+            badgeClass = 'ok';
+            statusText = 'সঠিক উত্তর';
+            statusIcon = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+          }
+
+          const userAnsText = resp.timedOut
+            ? 'সময় শেষ (কোনো উত্তর দেওয়া হয়নি)'
+            : OPTION_LABELS[resp.selectedIndex] + ') ' + q.options[resp.selectedIndex];
+
+          const correctAnsText = OPTION_LABELS[q.correctIndex] + ') ' + q.options[q.correctIndex];
+          const hintNote = q.hint
+            ? (resp.usedHint ? 'হ্যাঁ (সূত্র নেওয়া হয়েছিল)' : 'না (নিজে সমাধান করেছে)')
+            : 'প্রযোজ্য নয়';
+
+          const item = document.createElement('div');
+          item.className = 'review-item ' + statusClass;
+          item.innerHTML =
+            '<div class="review-top">' +
+              '<strong>প্রশ্ন ' + toBn(q.id) + ' (' + q.topic + ' — ' + toBn(q.marks) + ' নম্বর)</strong>' +
+              '<span class="review-status ' + badgeClass + '">' + statusIcon + '<span>' + statusText + '</span></span>' +
+            '</div>' +
+            (q.visualHtml ? '<div class="question-visual">' + q.visualHtml + '</div>' : '') +
+            '<div class="review-qtext">' + q.text + '</div>' +
+            '<div class="review-meta-line"><strong>তোমার উত্তর:</strong> ' + userAnsText + '</div>' +
+            '<div class="review-meta-line"><strong>সঠিক উত্তর:</strong> ' + correctAnsText + '</div>' +
+            '<div class="review-meta-line"><strong>ব্যয়িত সময়:</strong> ' + toBn(resp.timeSpentSeconds) + ' সেকেন্ড | <strong>সহায়ক সূত্র:</strong> ' + hintNote + '</div>' +
+            '<div class="review-explanation"><strong>ব্যাখ্যা:</strong> ' + q.explanation + '</div>';
+
+          elReviewList.appendChild(item);
+        });
+      }
+
+      function finishExam() {
+        clearAllTimers();
+        state.inProgress = false;
+        state.isTransitioning = false;
+        state.completedAt = new Date().toLocaleString('bn-BD');
+
+        const summary = computeSummary();
+
+        elResStudentName.textContent = 'শিক্ষার্থীর নাম: ' + state.studentName;
+        elResScoreBig.textContent = toBn(summary.earnedMarks) + ' / ' + toBn(summary.totalMarks);
+        elResPct.textContent = toBn(summary.pct) + '% নম্বর';
+        elDiagnosisText.textContent = summary.diagnosis;
+
+        elStatCorrect.textContent = toBn(summary.correctCount);
+        elStatWrong.textContent = toBn(summary.wrongCount);
+        elStatTimeout.textContent = toBn(summary.timeoutCount);
+        elStatTime.textContent = formatClockBn(summary.totalTimeSec);
+        elStatHints.textContent = toBn(summary.hintsUsedCount) + 'টি';
+
+        elBdCh1.textContent = toBn(summary.chStats[1].earned) + ' / ' + toBn(summary.chStats[1].total);
+        elBdCh2.textContent = toBn(summary.chStats[2].earned) + ' / ' + toBn(summary.chStats[2].total);
+        elBdCh3.textContent = toBn(summary.chStats[3].earned) + ' / ' + toBn(summary.chStats[3].total);
+
+        elBdT1.textContent = toBn(summary.tierStats[1].earned) + ' / ' + toBn(summary.tierStats[1].total);
+        elBdT2.textContent = toBn(summary.tierStats[2].earned) + ' / ' + toBn(summary.tierStats[2].total);
+        elBdT3.textContent = toBn(summary.tierStats[3].earned) + ' / ' + toBn(summary.tierStats[3].total);
+
+        elCopyFeedback.classList.remove('visible');
+        elReviewContainer.classList.remove('visible');
+        elBtnToggleReview.querySelector('span').textContent = 'সব উত্তর ও ব্যাখ্যা দেখো';
+
+        renderQmap();
+        renderReviewList();
+        showScreen(elScreenResult);
+        prebuildCombinedPdf(summary);
+      }
+
+      // Event Listeners
+      elNameInput.addEventListener('input', function () {
+        if (elNameInput.value.trim().length > 0) {
+          elNameError.classList.remove('visible');
+        }
+      });
+
+      elNameInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') elBtnStart.click();
+      });
+
+      elBtnStart.addEventListener('click', function () {
+        const nameVal = elNameInput.value.trim();
+        if (!nameVal) {
+          elNameError.classList.add('visible');
+          elNameInput.focus();
+          return;
+        }
+        elNameError.classList.remove('visible');
+        state.studentName = nameVal;
+        state.inProgress = true;
+        state.currentIndex = 0;
+        state.responses = [];
+        state.isTransitioning = false;
+
+        showScreen(elScreenQuiz);
+        renderQuestion(0, false);
+      });
+
+      elBtnHint.addEventListener('click', function () {
+        if (state.isTransitioning || elBtnHint.disabled) return;
+        state.currentHintUsed = true;
+        elHintContent.classList.add('visible');
+        elBtnHintLabel.textContent = 'সহায়ক সূত্র খোলা হয়েছে';
+        elBtnHint.disabled = true;
+      });
+
+      elBtnPdfWhatsapp.addEventListener('click', function () {
+        const summary = computeSummary();
+        handleUnifiedPdfShareAndDownload(summary);
+      });
+
+      elBtnWhatsappText.addEventListener('click', function () {
+        const summary = computeSummary();
+        openWhatsAppReport(summary);
+      });
+
+      elBtnToggleReview.addEventListener('click', function () {
+        const isOpen = elReviewContainer.classList.toggle('visible');
+        elBtnToggleReview.querySelector('span').textContent = isOpen
+          ? 'উত্তর ও ব্যাখ্যা লুকাও'
+          : 'সব উত্তর ও ব্যাখ্যা দেখো';
+        if (isOpen) {
+          elReviewContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      elBtnRestart.addEventListener('click', function () {
+        clearAllTimers();
+        state.inProgress = false;
+        state.currentIndex = 0;
+        state.remainingSeconds = 0;
+        state.isTransitioning = false;
+        state.currentHintUsed = false;
+        state.responses = [];
+        state.cachedPdfBlob = null;
+        state.cachedPdfFilename = '';
+        elCopyFeedback.classList.remove('visible');
+        elReviewContainer.classList.remove('visible');
+        showScreen(elScreenStart);
+        elNameInput.focus();
+      });
+
+      window.addEventListener('beforeunload', function (e) {
+        if (state.inProgress) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
